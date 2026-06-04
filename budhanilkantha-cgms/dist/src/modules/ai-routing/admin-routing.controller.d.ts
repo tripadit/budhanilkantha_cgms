@@ -1,0 +1,112 @@
+import { AdminRoutingService } from './admin-routing.service';
+import { RoutingQueueQueryDto, ApproveRoutingDto, ReassignRoutingDto } from './dto/admin-routing.dto';
+export declare class AdminRoutingController {
+    private readonly adminRoutingService;
+    constructor(adminRoutingService: AdminRoutingService);
+    getQueue(query: RoutingQueueQueryDto): Promise<{
+        total: number;
+        page: number;
+        limit: number;
+        totalPages: number;
+        items: {
+            id: string;
+            complaintId: string;
+            trackingNumber: string;
+            citizen: string;
+            currentDepartment: string | undefined;
+            currentOfficer: string | undefined;
+            aiDepartment: string | null;
+            finalConfidence: number | null;
+            aiUrgency: import(".prisma/client").$Enums.UrgencyLevel | null;
+            routingStatus: import(".prisma/client").$Enums.RoutingStatus;
+            createdAt: Date;
+        }[];
+    }>;
+    getHistory(complaintId: string): Promise<{
+        version: number;
+        status: import(".prisma/client").$Enums.RoutingStatus;
+        department: string | undefined;
+        officer: string | undefined;
+        actor: string;
+        actorRole: import(".prisma/client").$Enums.Role | undefined;
+        comment: string | null;
+        confidence: number | null;
+        urgency: import(".prisma/client").$Enums.UrgencyLevel | null;
+        timestamp: Date;
+    }[]>;
+    getInsights(complaintId: string): Promise<{
+        aiReasoning: import("@prisma/client/runtime/library").JsonValue;
+        aiAlternatives: import("@prisma/client/runtime/library").JsonValue;
+        aiConfidence: number | null;
+        systemConfidence: number | null;
+        finalConfidence: number | null;
+        aiPromptVersion: string | null;
+        aiModel: string | null;
+    }>;
+    approve(complaintId: string, req: any, dto: ApproveRoutingDto): Promise<{
+        id: string;
+        createdAt: Date;
+        updatedAt: Date;
+        complaintId: string;
+        status: import(".prisma/client").$Enums.RoutingStatus;
+        comment: string | null;
+        version: number;
+        isCurrent: boolean;
+        aiDepartmentId: string | null;
+        aiDepartmentNameSnapshot: string | null;
+        aiConfidence: number | null;
+        systemConfidence: number | null;
+        finalConfidence: number | null;
+        aiUrgency: import(".prisma/client").$Enums.UrgencyLevel | null;
+        aiReasoning: import("@prisma/client/runtime/library").JsonValue | null;
+        aiAlternatives: import("@prisma/client/runtime/library").JsonValue | null;
+        aiModel: string | null;
+        aiPromptVersion: string | null;
+        aiRawRequest: import("@prisma/client/runtime/library").JsonValue | null;
+        aiRawResponse: import("@prisma/client/runtime/library").JsonValue | null;
+        aiStartedAt: Date | null;
+        aiCompletedAt: Date | null;
+        targetDepartmentId: string | null;
+        targetOfficerId: string | null;
+        actorId: string | null;
+    }>;
+    reassign(complaintId: string, req: any, dto: ReassignRoutingDto): Promise<{
+        id: string;
+        createdAt: Date;
+        updatedAt: Date;
+        complaintId: string;
+        status: import(".prisma/client").$Enums.RoutingStatus;
+        comment: string | null;
+        version: number;
+        isCurrent: boolean;
+        aiDepartmentId: string | null;
+        aiDepartmentNameSnapshot: string | null;
+        aiConfidence: number | null;
+        systemConfidence: number | null;
+        finalConfidence: number | null;
+        aiUrgency: import(".prisma/client").$Enums.UrgencyLevel | null;
+        aiReasoning: import("@prisma/client/runtime/library").JsonValue | null;
+        aiAlternatives: import("@prisma/client/runtime/library").JsonValue | null;
+        aiModel: string | null;
+        aiPromptVersion: string | null;
+        aiRawRequest: import("@prisma/client/runtime/library").JsonValue | null;
+        aiRawResponse: import("@prisma/client/runtime/library").JsonValue | null;
+        aiStartedAt: Date | null;
+        aiCompletedAt: Date | null;
+        targetDepartmentId: string | null;
+        targetOfficerId: string | null;
+        actorId: string | null;
+    }>;
+    getAnalytics(): Promise<{
+        totalReviewed: number;
+        aiAccuracy: number;
+        overrideRate: number;
+        avgConfidence: number;
+        routingVolumeByStatus: {
+            AI_ASSIGNED: number;
+            ADMIN_APPROVED: number;
+            ADMIN_REASSIGNED: number;
+            FAILED_AI: number;
+        };
+    }>;
+}
