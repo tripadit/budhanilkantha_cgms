@@ -16,8 +16,8 @@ export declare class ComplaintService {
         wardNumber: number | null;
         departmentId: string | null;
         title: string;
-        status: import(".prisma/client").$Enums.ComplaintStatus;
         trackingNumber: string;
+        status: import(".prisma/client").$Enums.ComplaintStatus;
         priority: import(".prisma/client").$Enums.Priority;
         citizenId: string;
         officerId: string | null;
@@ -49,8 +49,8 @@ export declare class ComplaintService {
         wardNumber: number | null;
         departmentId: string | null;
         title: string;
-        status: import(".prisma/client").$Enums.ComplaintStatus;
         trackingNumber: string;
+        status: import(".prisma/client").$Enums.ComplaintStatus;
         priority: import(".prisma/client").$Enums.Priority;
         citizenId: string;
         officerId: string | null;
@@ -72,8 +72,8 @@ export declare class ComplaintService {
             description: string;
             createdAt: Date;
             updatedAt: Date;
-            complaintId: string;
             status: string;
+            complaintId: string;
             assignedToId: string;
         }[];
         feedback: {
@@ -101,8 +101,8 @@ export declare class ComplaintService {
         timeline: {
             id: string;
             createdAt: Date;
-            complaintId: string;
             status: import(".prisma/client").$Enums.ComplaintStatus;
+            complaintId: string;
             comment: string | null;
             actorId: string | null;
         }[];
@@ -114,8 +114,8 @@ export declare class ComplaintService {
         wardNumber: number | null;
         departmentId: string | null;
         title: string;
-        status: import(".prisma/client").$Enums.ComplaintStatus;
         trackingNumber: string;
+        status: import(".prisma/client").$Enums.ComplaintStatus;
         priority: import(".prisma/client").$Enums.Priority;
         citizenId: string;
         officerId: string | null;
@@ -145,8 +145,8 @@ export declare class ComplaintService {
         wardNumber: number | null;
         departmentId: string | null;
         title: string;
-        status: import(".prisma/client").$Enums.ComplaintStatus;
         trackingNumber: string;
+        status: import(".prisma/client").$Enums.ComplaintStatus;
         priority: import(".prisma/client").$Enums.Priority;
         citizenId: string;
         officerId: string | null;
@@ -174,8 +174,8 @@ export declare class ComplaintService {
         wardNumber: number | null;
         departmentId: string | null;
         title: string;
-        status: import(".prisma/client").$Enums.ComplaintStatus;
         trackingNumber: string;
+        status: import(".prisma/client").$Enums.ComplaintStatus;
         priority: import(".prisma/client").$Enums.Priority;
         citizenId: string;
         officerId: string | null;

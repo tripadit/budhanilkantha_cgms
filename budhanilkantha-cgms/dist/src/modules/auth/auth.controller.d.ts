@@ -11,6 +11,7 @@ export declare class AuthController {
         user: {
             id: string;
             createdAt: Date;
+            updatedAt: Date;
             phoneNumber: string;
             email: string | null;
             fullName: string;
@@ -19,7 +20,6 @@ export declare class AuthController {
             wardNumber: number | null;
             departmentId: string | null;
             lastAssignedAt: Date | null;
-            updatedAt: Date;
         };
     }>;
 }

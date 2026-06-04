@@ -14,24 +14,24 @@ export declare class NotificationLogService {
     }): Promise<{
         id: string;
         createdAt: Date;
+        status: string;
         complaintId: string | null;
         recipientPhone: string;
         recipientType: string;
         eventType: string;
         channel: string;
-        status: string;
         responsePayload: import("@prisma/client/runtime/library").JsonValue | null;
         errorMessage: string | null;
     }>;
     updateStatus(id: string, status: 'SUCCESS' | 'FAILED', responsePayload?: any, errorMessage?: string): Promise<{
         id: string;
         createdAt: Date;
+        status: string;
         complaintId: string | null;
         recipientPhone: string;
         recipientType: string;
         eventType: string;
         channel: string;
-        status: string;
         responsePayload: import("@prisma/client/runtime/library").JsonValue | null;
         errorMessage: string | null;
     }>;

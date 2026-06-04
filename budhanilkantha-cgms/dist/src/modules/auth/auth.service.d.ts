@@ -19,6 +19,7 @@ export declare class AuthService {
         user: {
             id: string;
             createdAt: Date;
+            updatedAt: Date;
             phoneNumber: string;
             email: string | null;
             fullName: string;
@@ -27,7 +28,6 @@ export declare class AuthService {
             wardNumber: number | null;
             departmentId: string | null;
             lastAssignedAt: Date | null;
-            updatedAt: Date;
         };
     }>;
 }

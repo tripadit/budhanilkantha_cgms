@@ -20,7 +20,9 @@ export class WhatsAppProvider implements NotificationProvider {
       'v20.0',
     );
 
-    this.logger.log(`WhatsApp Provider initialized. Token length: ${this.accessToken.length}, Phone ID: ${this.phoneNumberId}, API Version: ${this.apiVersion}`);
+    this.logger.log(
+      `WhatsApp Provider initialized. Token length: ${this.accessToken.length}, Phone ID: ${this.phoneNumberId}, API Version: ${this.apiVersion}`,
+    );
 
     if (!this.accessToken || !this.phoneNumberId) {
       this.logger.error(

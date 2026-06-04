@@ -65,7 +65,7 @@ export class ComplaintController {
     @Body() body: any,
     @UploadedFiles() files: any[],
   ) {
-    const citizenId = req.user.userId;
+    const citizenId = req.user.id;
 
     console.log('--- NEW COMPLAINT REQUEST ---');
     console.log('Body:', body);
@@ -102,7 +102,7 @@ export class ComplaintController {
   @Get('my')
   @ApiOperation({ summary: 'Get complaints submitted by the current citizen' })
   async getMyComplaints(@Request() req: any) {
-    const citizenId = req.user.userId;
+    const citizenId = req.user.id;
     return this.complaintService.getCitizenComplaints(citizenId);
   }
 
@@ -128,7 +128,7 @@ export class ComplaintController {
     @Param('id') id: string,
     @Body() updateStatusDto: UpdateComplaintStatusDto,
   ) {
-    const actorId = req.user.userId;
+    const actorId = req.user.id;
     const actorRole = req.user.role;
     return this.complaintService.updateStatus(
       id,

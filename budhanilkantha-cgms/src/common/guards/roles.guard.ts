@@ -3,6 +3,14 @@ import { Reflector } from '@nestjs/core';
 import { Role } from '@prisma/client';
 import { ROLES_KEY } from '../decorators/roles.decorator';
 
+interface RequestWithUser {
+  user?: {
+    id: string;
+    role: Role;
+    phoneNumber: string;
+  };
+}
+
 @Injectable()
 export class RolesGuard implements CanActivate {
   constructor(private reflector: Reflector) {}
@@ -15,7 +23,24 @@ export class RolesGuard implements CanActivate {
     if (!requiredRoles) {
       return true;
     }
-    const { user } = context.switchToHttp().getRequest();
-    return requiredRoles.some((role) => user.role === role);
+    const request = context.switchToHttp().getRequest<RequestWithUser>();
+    const user = request.user;
+
+    if (!user || !user.role) {
+      console.warn(
+        `[RolesGuard] Denied: User or role missing on request. User: ${JSON.stringify(user)}`,
+      );
+      return false;
+    }
+
+    const hasRole = requiredRoles.some((role) => user.role === role);
+
+    if (!hasRole) {
+      console.warn(
+        `[RolesGuard] Denied: Role mismatch. Required: ${requiredRoles.join(', ')}, Actual: ${user.role}`,
+      );
+    }
+
+    return hasRole;
   }
 }

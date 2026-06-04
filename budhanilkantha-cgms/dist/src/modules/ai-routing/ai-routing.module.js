@@ -15,12 +15,14 @@ const officer_assignment_service_1 = require("./officer-assignment.service");
 const routing_processor_1 = require("./routing.processor");
 const ai_routing_listener_1 = require("./ai-routing.listener");
 const admin_routing_controller_1 = require("./admin-routing.controller");
+const auth_module_1 = require("../auth/auth.module");
 let AiRoutingModule = class AiRoutingModule {
 };
 exports.AiRoutingModule = AiRoutingModule;
 exports.AiRoutingModule = AiRoutingModule = __decorate([
     (0, common_1.Module)({
         imports: [
+            auth_module_1.AuthModule,
             bullmq_1.BullModule.registerQueue({
                 name: 'routing-queue',
             }),

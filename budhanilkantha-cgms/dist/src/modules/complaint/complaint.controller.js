@@ -28,7 +28,7 @@ let ComplaintController = class ComplaintController {
         this.complaintService = complaintService;
     }
     async create(req, body, files) {
-        const citizenId = req.user.userId;
+        const citizenId = req.user.id;
         console.log('--- NEW COMPLAINT REQUEST ---');
         console.log('Body:', body);
         console.log('Files:', files?.length || 0);
@@ -50,7 +50,7 @@ let ComplaintController = class ComplaintController {
         return this.complaintService.findAll(query);
     }
     async getMyComplaints(req) {
-        const citizenId = req.user.userId;
+        const citizenId = req.user.id;
         return this.complaintService.getCitizenComplaints(citizenId);
     }
     async getStats() {
@@ -60,7 +60,7 @@ let ComplaintController = class ComplaintController {
         return this.complaintService.findOne(id);
     }
     async updateStatus(req, id, updateStatusDto) {
-        const actorId = req.user.userId;
+        const actorId = req.user.id;
         const actorRole = req.user.role;
         return this.complaintService.updateStatus(id, actorId, actorRole, updateStatusDto);
     }

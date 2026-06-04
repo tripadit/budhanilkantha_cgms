@@ -26,8 +26,17 @@ let RolesGuard = class RolesGuard {
         if (!requiredRoles) {
             return true;
         }
-        const { user } = context.switchToHttp().getRequest();
-        return requiredRoles.some((role) => user.role === role);
+        const request = context.switchToHttp().getRequest();
+        const user = request.user;
+        if (!user || !user.role) {
+            console.warn(`[RolesGuard] Denied: User or role missing on request. User: ${JSON.stringify(user)}`);
+            return false;
+        }
+        const hasRole = requiredRoles.some((role) => user.role === role);
+        if (!hasRole) {
+            console.warn(`[RolesGuard] Denied: Role mismatch. Required: ${requiredRoles.join(', ')}, Actual: ${user.role}`);
+        }
+        return hasRole;
     }
 };
 exports.RolesGuard = RolesGuard;

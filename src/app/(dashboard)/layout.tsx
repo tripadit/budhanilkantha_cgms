@@ -29,7 +29,7 @@ export default function DashboardLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const { user, isAuthenticated, switchRole, logout } = useAuthStore();
+  const { user, isAuthenticated, logout } = useAuthStore();
   const pathname = usePathname();
   const router = useRouter();
   const [mounted, setMounted] = useState(false);
@@ -43,24 +43,6 @@ export default function DashboardLayout({
   if (!isAuthenticated) {
     redirect('/login');
   }
-
-  const roles: Role[] = ['CITIZEN', 'ADMIN', 'OFFICER', 'SUPER_ADMIN', 'SUPPORT', 'AUDITOR'];
-
-  const handleRoleSwitch = (role: Role) => {
-    switchRole(role);
-    
-    // Auto-redirect to the specific dashboard for that role
-    const roleRoutes: Record<Role, string> = {
-      CITIZEN: '/citizen',
-      ADMIN: '/admin',
-      OFFICER: '/officer',
-      SUPER_ADMIN: '/super-admin',
-      SUPPORT: '/support',
-      AUDITOR: '/auditor',
-    };
-    
-    router.push(roleRoutes[role]);
-  };
 
   return (
     <SidebarProvider>
@@ -76,24 +58,6 @@ export default function DashboardLayout({
           </div>
           
           <div className="flex items-center gap-4">
-            {/* Role Switcher for Demo */}
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button variant="outline" size="sm" className="hidden lg:flex border-primary text-primary">
-                  Switch Role: {user?.role}
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end">
-                <DropdownMenuLabel>Switch Role (Demo Mode)</DropdownMenuLabel>
-                <DropdownMenuSeparator />
-                {roles.map((r) => (
-                  <DropdownMenuItem key={r} onClick={() => handleRoleSwitch(r)}>
-                    {r}
-                  </DropdownMenuItem>
-                ))}
-              </DropdownMenuContent>
-            </DropdownMenu>
-
             <Button variant="ghost" size="icon" className="relative">
               <Bell className="h-5 w-5" />
               <span className="absolute top-1 right-1 w-2 h-2 bg-destructive rounded-full" />

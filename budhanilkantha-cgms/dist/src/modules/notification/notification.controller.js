@@ -23,13 +23,13 @@ let NotificationController = class NotificationController {
         this.notificationService = notificationService;
     }
     async findAll(req) {
-        return this.notificationService.findAll(req.user.userId);
+        return this.notificationService.findAll(req.user.id);
     }
     async markAsRead(id) {
         return this.notificationService.markAsRead(id);
     }
     async markAllAsRead(req) {
-        return this.notificationService.markAllAsRead(req.user.userId);
+        return this.notificationService.markAllAsRead(req.user.id);
     }
 };
 exports.NotificationController = NotificationController;

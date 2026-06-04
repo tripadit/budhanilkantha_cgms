@@ -6,9 +6,11 @@ import { OfficerAssignmentService } from './officer-assignment.service';
 import { RoutingProcessor } from './routing.processor';
 import { AiRoutingListener } from './ai-routing.listener';
 import { AdminRoutingController } from './admin-routing.controller';
+import { AuthModule } from '../auth/auth.module';
 
 @Module({
   imports: [
+    AuthModule,
     BullModule.registerQueue({
       name: 'routing-queue',
     }),

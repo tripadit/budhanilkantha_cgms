@@ -49,8 +49,8 @@ export declare class AdminRoutingService {
         id: string;
         createdAt: Date;
         updatedAt: Date;
-        complaintId: string;
         status: import(".prisma/client").$Enums.RoutingStatus;
+        complaintId: string;
         comment: string | null;
         version: number;
         isCurrent: boolean;
@@ -76,8 +76,8 @@ export declare class AdminRoutingService {
         id: string;
         createdAt: Date;
         updatedAt: Date;
-        complaintId: string;
         status: import(".prisma/client").$Enums.RoutingStatus;
+        complaintId: string;
         comment: string | null;
         version: number;
         isCurrent: boolean;

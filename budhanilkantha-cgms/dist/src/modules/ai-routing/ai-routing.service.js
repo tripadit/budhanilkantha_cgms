@@ -58,7 +58,9 @@ let AiRoutingService = AiRoutingService_1 = class AiRoutingService {
                 status: client_1.RoutingStatus.FAILED_AI,
                 aiStartedAt: new Date(),
                 aiCompletedAt: new Date(),
-                aiRawResponse: { error: 'OpenAI API Key missing in environment configuration' },
+                aiRawResponse: {
+                    error: 'OpenAI API Key missing in environment configuration',
+                },
             };
         }
         const aiStartedAt = new Date();

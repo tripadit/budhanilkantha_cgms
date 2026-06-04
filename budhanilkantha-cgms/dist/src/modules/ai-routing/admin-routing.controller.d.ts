@@ -45,13 +45,10 @@ export declare class AdminRoutingController {
     }>;
     approve(complaintId: string, req: any, dto: ApproveRoutingDto): Promise<{
         id: string;
-        createdAt: Date;
-        updatedAt: Date;
         complaintId: string;
-        status: import(".prisma/client").$Enums.RoutingStatus;
-        comment: string | null;
         version: number;
         isCurrent: boolean;
+        status: import(".prisma/client").$Enums.RoutingStatus;
         aiDepartmentId: string | null;
         aiDepartmentNameSnapshot: string | null;
         aiConfidence: number | null;
@@ -69,16 +66,16 @@ export declare class AdminRoutingController {
         targetDepartmentId: string | null;
         targetOfficerId: string | null;
         actorId: string | null;
+        comment: string | null;
+        createdAt: Date;
+        updatedAt: Date;
     }>;
     reassign(complaintId: string, req: any, dto: ReassignRoutingDto): Promise<{
         id: string;
-        createdAt: Date;
-        updatedAt: Date;
         complaintId: string;
-        status: import(".prisma/client").$Enums.RoutingStatus;
-        comment: string | null;
         version: number;
         isCurrent: boolean;
+        status: import(".prisma/client").$Enums.RoutingStatus;
         aiDepartmentId: string | null;
         aiDepartmentNameSnapshot: string | null;
         aiConfidence: number | null;
@@ -96,6 +93,9 @@ export declare class AdminRoutingController {
         targetDepartmentId: string | null;
         targetOfficerId: string | null;
         actorId: string | null;
+        comment: string | null;
+        createdAt: Date;
+        updatedAt: Date;
     }>;
     getAnalytics(): Promise<{
         totalReviewed: number;

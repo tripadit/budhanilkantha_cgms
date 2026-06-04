@@ -44,12 +44,16 @@ export class AiRoutingService {
 
   async analyzeComplaint(complaintId: string) {
     if (!this.openai) {
-      this.logger.error('AI Routing attempted but OpenAI client is not initialized due to missing API key.');
+      this.logger.error(
+        'AI Routing attempted but OpenAI client is not initialized due to missing API key.',
+      );
       return {
         status: RoutingStatus.FAILED_AI,
         aiStartedAt: new Date(),
         aiCompletedAt: new Date(),
-        aiRawResponse: { error: 'OpenAI API Key missing in environment configuration' },
+        aiRawResponse: {
+          error: 'OpenAI API Key missing in environment configuration',
+        },
       };
     }
     const aiStartedAt = new Date();

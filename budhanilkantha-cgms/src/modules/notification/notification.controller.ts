@@ -21,7 +21,7 @@ export class NotificationController {
   @Get()
   @ApiOperation({ summary: 'Get all notifications for the current user' })
   async findAll(@Request() req: any) {
-    return this.notificationService.findAll(req.user.userId);
+    return this.notificationService.findAll(req.user.id);
   }
 
   @UseGuards(JwtAuthGuard)
@@ -35,6 +35,6 @@ export class NotificationController {
   @Post('read-all')
   @ApiOperation({ summary: 'Mark all notifications as read' })
   async markAllAsRead(@Request() req: any) {
-    return this.notificationService.markAllAsRead(req.user.userId);
+    return this.notificationService.markAllAsRead(req.user.id);
   }
 }

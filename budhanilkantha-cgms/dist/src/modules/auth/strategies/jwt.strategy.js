@@ -23,8 +23,11 @@ let JwtStrategy = class JwtStrategy extends (0, passport_1.PassportStrategy)(pas
         });
     }
     async validate(payload) {
+        if (!payload || !payload.sub || !payload.role) {
+            throw new common_1.UnauthorizedException('Invalid token payload');
+        }
         return {
-            userId: payload.sub,
+            id: payload.sub,
             phoneNumber: payload.phoneNumber,
             role: payload.role,
         };

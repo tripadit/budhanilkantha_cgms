@@ -56,8 +56,8 @@ export declare class UserController {
             wardNumber: number | null;
             departmentId: string | null;
             title: string;
-            status: import(".prisma/client").$Enums.ComplaintStatus;
             trackingNumber: string;
+            status: import(".prisma/client").$Enums.ComplaintStatus;
             priority: import(".prisma/client").$Enums.Priority;
             citizenId: string;
             officerId: string | null;

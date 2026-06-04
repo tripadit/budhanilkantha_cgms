@@ -14,11 +14,13 @@ const whatsapp_provider_1 = require("./providers/whatsapp.provider");
 const notification_manager_1 = require("./notification.manager");
 const notification_log_service_1 = require("./notification-log.service");
 const notification_listener_1 = require("./notification.listener");
+const auth_module_1 = require("../auth/auth.module");
 let NotificationModule = class NotificationModule {
 };
 exports.NotificationModule = NotificationModule;
 exports.NotificationModule = NotificationModule = __decorate([
     (0, common_1.Module)({
+        imports: [(0, common_1.forwardRef)(() => auth_module_1.AuthModule)],
         controllers: [notification_controller_1.NotificationController],
         providers: [
             notification_service_1.NotificationService,
