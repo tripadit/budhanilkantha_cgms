@@ -48,6 +48,8 @@ export interface Complaint {
   officerId?: string;
   wardNumber: number;
   location: string;
+  latitude?: number;
+  longitude?: number;
   createdAt: string;
   updatedAt: string;
   resolvedAt?: string;

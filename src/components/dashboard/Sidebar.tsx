@@ -15,7 +15,8 @@ import {
   HelpCircle,
   LogOut,
   Menu,
-  BrainCircuit
+  BrainCircuit,
+  MapPin
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Role } from '@/types';
@@ -41,6 +42,7 @@ const ROLE_NAV_ITEMS: Record<Role, any[]> = {
   ],
   ADMIN: [
     { title: 'Dashboard', icon: LayoutDashboard, href: '/admin' },
+    { title: 'GIS Dashboard', icon: MapPin, href: '/admin/gis' },
     { title: 'AI Routing Queue', icon: BrainCircuit, href: '/admin/routing' },
     { title: 'Complaints', icon: FileText, href: '/admin/complaints' },
     { title: 'Departments', icon: Building2, href: '/admin/departments' },
@@ -55,6 +57,7 @@ const ROLE_NAV_ITEMS: Record<Role, any[]> = {
   ],
   SUPER_ADMIN: [
     { title: 'Global Dashboard', icon: LayoutDashboard, href: '/super-admin' },
+    { title: 'GIS Dashboard', icon: MapPin, href: '/admin/gis' },
     { title: 'AI Routing Queue', icon: BrainCircuit, href: '/admin/routing' },
     { title: 'Settings', icon: Settings, href: '/super-admin/settings' },
     { title: 'Multi-Dept', icon: Building2, href: '/super-admin/departments' },

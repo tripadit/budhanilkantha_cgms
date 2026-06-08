@@ -107,6 +107,8 @@ model Complaint {
   category       String
   wardNumber     Int?
   location       String?
+  latitude       Float?
+  longitude      Float?
   attachments    Attachment[]
   timeline       ComplaintTimeline[]
   tickets        Ticket[]

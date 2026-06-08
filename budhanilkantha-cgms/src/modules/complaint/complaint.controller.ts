@@ -85,6 +85,8 @@ export class ComplaintController {
       category: data.category,
       location: data.location,
       wardNumber: data.wardNumber ? Number(data.wardNumber) : undefined,
+      latitude: data.latitude ? Number(data.latitude) : undefined,
+      longitude: data.longitude ? Number(data.longitude) : undefined,
       priority: data.priority,
     };
 
@@ -104,6 +106,13 @@ export class ComplaintController {
   async getMyComplaints(@Request() req: any) {
     const citizenId = req.user.id;
     return this.complaintService.getCitizenComplaints(citizenId);
+  }
+
+  @UseGuards(JwtAuthGuard)
+  @Get('map')
+  @ApiOperation({ summary: 'Get geocoded complaints for mapping' })
+  async getMapData(@Query() query: any) {
+    return this.complaintService.getMapData(query);
   }
 
   @UseGuards(JwtAuthGuard)

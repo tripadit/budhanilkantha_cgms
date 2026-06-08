@@ -38,6 +38,8 @@ export class ComplaintService {
           description: dto.description,
           category: dto.category,
           location: dto.location,
+          latitude: dto.latitude,
+          longitude: dto.longitude,
           wardNumber: dto.wardNumber ? Number(dto.wardNumber) : null,
           priority: dto.priority || Priority.MEDIUM,
           trackingNumber,
@@ -240,6 +242,37 @@ export class ComplaintService {
       where: { citizenId },
       include: { officer: { select: { fullName: true } }, department: true },
       orderBy: { createdAt: 'desc' },
+    });
+  }
+
+  async getMapData(filters: any) {
+    const where: any = {
+      latitude: { not: null },
+      longitude: { not: null },
+    };
+
+    if (filters.status) where.status = filters.status;
+    if (filters.category) where.category = filters.category;
+    if (filters.departmentId) where.departmentId = filters.departmentId;
+    if (filters.wardNumber) where.wardNumber = parseInt(filters.wardNumber);
+
+    return this.prisma.complaint.findMany({
+      where,
+      select: {
+        id: true,
+        trackingNumber: true,
+        title: true,
+        category: true,
+        status: true,
+        priority: true,
+        latitude: true,
+        longitude: true,
+        department: {
+          select: {
+            name: true,
+          },
+        },
+      },
     });
   }
 }

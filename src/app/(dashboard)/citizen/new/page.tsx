@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import * as z from 'zod';
+import dynamic from 'next/dynamic';
 import { Button } from '@/components/ui/button';
 import {
   Form,
@@ -25,8 +26,20 @@ import {
 } from '@/components/ui/select';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card';
 import { toast } from 'sonner';
-import { Loader2, Upload, MapPin, Trash2, ImageIcon } from 'lucide-react';
+import { Loader2, Upload, MapPin, Trash2, ImageIcon, Crosshair } from 'lucide-react';
 import api from '@/lib/api';
+import { Badge } from '@/components/ui/badge';
+
+// Dynamically import MapPicker to avoid SSR issues with Leaflet
+const MapPicker = dynamic(() => import('@/components/maps/MapPicker'), {
+  ssr: false,
+  loading: () => (
+    <div className="h-[300px] w-full rounded-md border bg-muted flex items-center justify-center">
+      <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
+      <span className="ml-2 text-sm text-muted-foreground">Loading Map...</span>
+    </div>
+  ),
+});
 
 const complaintSchema = z.object({
   title: z.string().min(5, 'Title must be at least 5 characters'),
@@ -34,6 +47,8 @@ const complaintSchema = z.object({
   category: z.string().min(1, 'Please select a category'),
   ward: z.string().min(1, 'Please select a ward'),
   location: z.string().min(1, 'Please provide location details'),
+  latitude: z.number().optional(),
+  longitude: z.number().optional(),
 });
 
 export default function NewComplaint() {
@@ -75,6 +90,9 @@ export default function NewComplaint() {
       formData.append('location', values.location);
       formData.append('wardNumber', values.ward);
       
+      if (values.latitude) formData.append('latitude', values.latitude.toString());
+      if (values.longitude) formData.append('longitude', values.longitude.toString());
+
       attachments.forEach((file) => {
         formData.append('attachments', file);
       });
@@ -117,6 +135,9 @@ export default function NewComplaint() {
   const removeAttachment = (index: number) => {
     setAttachments((prev) => prev.filter((_, i) => i !== index));
   };
+
+  const selectedLat = form.watch('latitude');
+  const selectedLng = form.watch('longitude');
 
   return (
     <div className="max-w-3xl mx-auto space-y-6">
@@ -221,9 +242,12 @@ export default function NewComplaint() {
 
           <Card>
             <CardHeader>
-              <CardTitle>Location & Attachments</CardTitle>
+              <CardTitle>Location & Map</CardTitle>
+              <CardDescription>
+                Provide the exact location by typing the address and dropping a pin on the map.
+              </CardDescription>
             </CardHeader>
-            <CardContent className="space-y-4">
+            <CardContent className="space-y-6">
               <FormField
                 control={form.control}
                 name="location"
@@ -241,8 +265,38 @@ export default function NewComplaint() {
                 )}
               />
 
+              <div className="space-y-4">
+                <div className="flex items-center justify-between">
+                  <FormLabel>Pin Location on Map</FormLabel>
+                  {selectedLat && selectedLng && (
+                    <div className="flex gap-2">
+                      <Badge variant="outline" className="font-mono text-[10px] flex items-center gap-1">
+                        <Crosshair className="h-3 w-3" />
+                        {selectedLat.toFixed(6)}, {selectedLng.toFixed(6)}
+                      </Badge>
+                    </div>
+                  )}
+                </div>
+                
+                <MapPicker 
+                  onLocationSelect={(lat, lng) => {
+                    form.setValue('latitude', lat);
+                    form.setValue('longitude', lng);
+                  }}
+                  initialLat={selectedLat}
+                  initialLng={selectedLng}
+                />
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <CardTitle>Attachments</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
               <div className="space-y-2">
-                <FormLabel>Attachments (Photos/Videos)</FormLabel>
+                <FormLabel>Photos/Videos (Optional)</FormLabel>
                 <div className="border-2 border-dashed rounded-lg p-8 text-center hover:bg-muted/50 transition-colors cursor-pointer relative">
                   <input 
                     type="file" 

@@ -1,6 +1,7 @@
-import { IsString, IsOptional } from 'class-validator';
+import { IsString, IsOptional, IsNumber } from 'class-validator';
 import { ApiProperty } from '@nestjs/swagger';
 import { Priority } from '@prisma/client';
+import { Type } from 'class-transformer';
 
 export class CreateComplaintDto {
   @ApiProperty({ example: 'Pothole on Main Road' })
@@ -26,6 +27,18 @@ export class CreateComplaintDto {
   @IsString()
   @IsOptional()
   location?: string;
+
+  @ApiProperty({ example: 27.7695, required: false })
+  @IsOptional()
+  @IsNumber()
+  @Type(() => Number)
+  latitude?: number;
+
+  @ApiProperty({ example: 85.3582, required: false })
+  @IsOptional()
+  @IsNumber()
+  @Type(() => Number)
+  longitude?: number;
 
   @ApiProperty({ enum: Priority, example: Priority.MEDIUM })
   @IsOptional()
