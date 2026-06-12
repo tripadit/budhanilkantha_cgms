@@ -1,0 +1,352 @@
+[
+  {
+    "complaint": "The main road near Budhanilkantha Temple has a massive pothole that is dangerous for motorcycles at night.",
+    "expectedDepartment": "UDI",
+    "expectedUrgency": "HIGH",
+    "expectedPattern": "Physical Infrastructure",
+    "reason": "Direct reference to road infrastructure maintenance (UDI mandate)."
+  },
+  {
+    "complaint": "Ward 4 ko karyalaya ma karmachari haru ko byabahar dherai naramro cha, token lida ni वास्ता gardainan.",
+    "expectedDepartment": "ADMIN",
+    "expectedUrgency": "MEDIUM",
+    "expectedPattern": "Staff Misconduct",
+    "reason": "Complaint regarding staff behavior and office operations at the ward level."
+  },
+  {
+    "complaint": "Hamro ghar pachadi ko bhir mathi bata pahiro jharne dherai dar cha, bursa ko bela risk badhyo.",
+    "expectedDepartment": "DISASTER",
+    "expectedUrgency": "CRITICAL",
+    "expectedPattern": "Safety/Emergency",
+    "reason": "Immediate landslide risk related to monsoon safety (Disaster Management mandate)."
+  },
+  {
+    "complaint": "Garbage truck has not arrived in Chapali area for the last 10 days. The smell is unbearable.",
+    "expectedDepartment": "ENV",
+    "expectedUrgency": "HIGH",
+    "expectedPattern": "Public Nuisance",
+    "reason": "Waste management and sanitation service failure."
+  },
+  {
+    "complaint": "A local school is charging 5000 extra as 'development fee' which is not approved by the municipality.",
+    "expectedDepartment": "EDU_YOUTH",
+    "expectedUrgency": "MEDIUM",
+    "expectedPattern": "Financial/Regulatory",
+    "reason": "Oversight of school fees and educational regulations."
+  },
+  {
+    "complaint": "Ghar agadi ko streetlight baleko chaina, rati hidna dherai garo bhayo.",
+    "expectedDepartment": "UDI",
+    "expectedUrgency": "MEDIUM",
+    "expectedPattern": "Physical Infrastructure",
+    "reason": "Public utility maintenance (UDI handles streetlights)."
+  },
+  {
+    "complaint": "My neighbor is building a compound wall that encroaches 2 feet into my private property.",
+    "expectedDepartment": "JUDICIAL",
+    "expectedUrgency": "MEDIUM",
+    "expectedPattern": "Legal Dispute",
+    "reason": "Private boundary dispute requiring mediation through the Judicial Committee."
+  },
+  {
+    "complaint": "Online tax portal ma payment garepachi receipt generate bhayena, paisa katisakyo.",
+    "expectedDepartment": "IT",
+    "expectedUrgency": "MEDIUM",
+    "expectedPattern": "Digital Service Failure",
+    "reason": "Software/Payment integration failure (IT mandate)."
+  },
+  {
+    "complaint": "Khola kinari ma bhirako sarbajanik jagga micheko cha, kasaile wall lagaudai cha.",
+    "expectedDepartment": "LAND_PROT",
+    "expectedUrgency": "HIGH",
+    "expectedPattern": "Public Land Encroachment",
+    "reason": "Illegal construction on public/riverbank land."
+  },
+  {
+    "complaint": "Stray dogs in Ward 7 are attacking children in the morning. Please take action immediately.",
+    "expectedDepartment": "LIVESTOCK",
+    "expectedUrgency": "CRITICAL",
+    "expectedPattern": "Public Health/Safety",
+    "reason": "Management of stray animals and public safety risks (Livestock mandate)."
+  },
+  {
+    "complaint": "Market shops in Narayanthan are selling expired food items and the prices are also too high.",
+    "expectedDepartment": "ECON_DEV",
+    "expectedUrgency": "HIGH",
+    "expectedPattern": "Market Monitoring",
+    "reason": "Market monitoring and consumer protection (Economic Development mandate)."
+  },
+  {
+    "complaint": "Health post ma jada ausadhi chaina banchhan, dactar ni bhetidaina.",
+    "expectedDepartment": "HEALTH",
+    "expectedUrgency": "HIGH",
+    "expectedPattern": "Service Delay",
+    "reason": "Public health service availability and clinic management."
+  },
+  {
+    "complaint": "Bikes are parked all over the footpath in Golfutar, making it impossible for pedestrians to walk.",
+    "expectedDepartment": "POLICE",
+    "expectedUrgency": "MEDIUM",
+    "expectedPattern": "Enforcement",
+    "reason": "Footpath encroachment and traffic/parking enforcement by Municipal Police."
+  },
+  {
+    "complaint": "Someone is burning plastic in the open ground near my house, causing toxic smoke.",
+    "expectedDepartment": "ENV",
+    "expectedUrgency": "HIGH",
+    "expectedPattern": "Environmental Hazard",
+    "reason": "Pollution control and environmental protection."
+  },
+  {
+    "complaint": "Property tax valuation dherai dherai ayo, mero sanchiko jagga bhanda double evaluation bhako cha.",
+    "expectedDepartment": "REVENUE",
+    "expectedUrgency": "MEDIUM",
+    "expectedPattern": "Financial/Tax",
+    "reason": "Dispute over municipal tax valuation."
+  },
+  {
+    "complaint": "Drinking water pipe burst near the bus park, clean water is flowing on the street.",
+    "expectedDepartment": "UDI",
+    "expectedUrgency": "HIGH",
+    "expectedPattern": "Physical Infrastructure",
+    "reason": "Water supply network repair (UDI mandate)."
+  },
+  {
+    "complaint": "Municipal mobile app login garda 'Internal Server Error' matra bhancha.",
+    "expectedDepartment": "IT",
+    "expectedUrgency": "LOW",
+    "expectedPattern": "Digital Service Failure",
+    "reason": "Software application maintenance."
+  },
+  {
+    "complaint": "Our local football ground needs leveling and new goalposts for the youth club.",
+    "expectedDepartment": "EDU_YOUTH",
+    "expectedUrgency": "LOW",
+    "expectedPattern": "Physical Infrastructure",
+    "reason": "Sports infrastructure development."
+  },
+  {
+    "complaint": "Neighbor's septic tank is leaking into the open drainage, the smell is coming to our kitchen.",
+    "expectedDepartment": "ENV",
+    "expectedUrgency": "HIGH",
+    "expectedPattern": "Public Nuisance",
+    "reason": "Sanitation and environmental hygiene issue."
+  },
+  {
+    "complaint": "Illegal tree cutting is happening in the forest area near Muhan Pokhari.",
+    "expectedDepartment": "ENV",
+    "expectedUrgency": "HIGH",
+    "expectedPattern": "Environmental Hazard",
+    "reason": "Forest and tree protection (Environment mandate)."
+  },
+  {
+    "complaint": "Ghar ko naksa pass garna dherai dhilo bhayo, 3 mahina dekhi file adhkeko cha.",
+    "expectedDepartment": "UDI",
+    "expectedUrgency": "MEDIUM",
+    "expectedPattern": "Service Delay",
+    "reason": "Urban development and building permit processing (UDI mandate)."
+  },
+  {
+    "complaint": "A cow is lying dead on the road in Ward 2, nobody is picking it up.",
+    "expectedDepartment": "LIVESTOCK",
+    "expectedUrgency": "HIGH",
+    "expectedPattern": "Public Health/Safety",
+    "reason": "Stray animal carcass management (Livestock/Env overlap, but Livestock handles animal death)."
+  },
+  {
+    "complaint": "Noise from a local furniture factory throughout the night is not letting us sleep.",
+    "expectedDepartment": "ENV",
+    "expectedUrgency": "MEDIUM",
+    "expectedPattern": "Public Nuisance",
+    "reason": "Noise pollution control."
+  },
+  {
+    "complaint": "Sarbajanik pati ma katti manche haru sutiraheka xan, dherai fohor bhako xa.",
+    "expectedDepartment": "POLICE",
+    "expectedUrgency": "MEDIUM",
+    "expectedPattern": "Enforcement",
+    "reason": "Management of public spaces and order by Municipal Police."
+  },
+  {
+    "complaint": "Online birth registration form bharda date format error matra aaucha.",
+    "expectedDepartment": "IT",
+    "expectedUrgency": "LOW",
+    "expectedPattern": "Digital Service Failure",
+    "reason": "IT system/form bug."
+  },
+  {
+    "complaint": "Dengue ko dherai case bhetiyo hamro tole ma, spray garna paryo municipality bata.",
+    "expectedDepartment": "HEALTH",
+    "expectedUrgency": "CRITICAL",
+    "expectedPattern": "Public Health/Safety",
+    "reason": "Epidemic control and health intervention."
+  },
+  {
+    "complaint": "Mero sanchiko jagga miche ko chha bhnera padosile court ma case halxu bhanyo.",
+    "expectedDepartment": "JUDICIAL",
+    "expectedUrgency": "MEDIUM",
+    "expectedPattern": "Legal Dispute",
+    "reason": "Private land dispute requiring judicial mediation."
+  },
+  {
+    "complaint": "Ward secretary is never in the office after 2 PM, citizens are waiting every day.",
+    "expectedDepartment": "ADMIN",
+    "expectedUrgency": "MEDIUM",
+    "expectedPattern": "Staff Misconduct",
+    "reason": "Governance and administrative accountability."
+  },
+  {
+    "complaint": "Drainage is completely blocked and rainfall causes water to enter our living room.",
+    "expectedDepartment": "DISASTER",
+    "expectedUrgency": "CRITICAL",
+    "expectedPattern": "Safety/Emergency",
+    "reason": "Flood risk and emergency response (Disaster mandate)."
+  },
+  {
+    "complaint": "School fee hike is 30% this year, we cannot afford it. Please check school records.",
+    "expectedDepartment": "EDU_YOUTH",
+    "expectedUrgency": "MEDIUM",
+    "expectedPattern": "Financial/Regulatory",
+    "reason": "Education sector regulation."
+  },
+  {
+    "complaint": "Local cooperative (sahakari) has closed its office and my savings are stuck.",
+    "expectedDepartment": "ECON_DEV",
+    "expectedUrgency": "CRITICAL",
+    "expectedPattern": "Financial/Regulatory",
+    "reason": "Cooperative oversight (Economic Development mandate)."
+  },
+  {
+    "complaint": "Fire risk in the market area due to tangled electric wires and old transformers.",
+    "expectedDepartment": "DISASTER",
+    "expectedUrgency": "HIGH",
+    "expectedPattern": "Safety/Emergency",
+    "reason": "Prevention of fire hazards and disaster risk reduction."
+  },
+  {
+    "complaint": "Public park benches are broken and the area is filled with weeds.",
+    "expectedDepartment": "ENV",
+    "expectedUrgency": "LOW",
+    "expectedPattern": "Physical Infrastructure",
+    "reason": "Park and greenery maintenance."
+  },
+  {
+    "complaint": "House construction started next door without any municipality permit or yellow board.",
+    "expectedDepartment": "POLICE",
+    "expectedUrgency": "HIGH",
+    "expectedPattern": "Enforcement",
+    "reason": "Unauthorized construction enforcement (Police/UDI, but Police stop active illegal works)."
+  },
+  {
+    "complaint": "Birth certificate ma name wrong bhako thiyo, sachauna jada ward le municipality bhancha, municipality le ward.",
+    "expectedDepartment": "ADMIN",
+    "expectedUrgency": "MEDIUM",
+    "expectedPattern": "Service Delay",
+    "reason": "Administrative coordination and documentation."
+  },
+  {
+    "complaint": "Need a grant for starting a small organic vegetable farm in Ward 13.",
+    "expectedDepartment": "ECON_DEV",
+    "expectedUrgency": "LOW",
+    "expectedPattern": "Financial/Regulatory",
+    "reason": "Economic grants and skill development."
+  },
+  {
+    "complaint": "Bridge foundation is eroding after the heavy rain yesterday, looks like it might collapse.",
+    "expectedDepartment": "DISASTER",
+    "expectedUrgency": "CRITICAL",
+    "expectedPattern": "Safety/Emergency",
+    "reason": "Immediate infrastructure risk assessment (Disaster/UDI, but safety is Disaster)."
+  },
+  {
+    "complaint": "Meat shops in Golfutar are not hygienic, they are selling old meat.",
+    "expectedDepartment": "LIVESTOCK",
+    "expectedUrgency": "HIGH",
+    "expectedPattern": "Public Health/Safety",
+    "reason": "Meat shop hygiene and animal product safety."
+  },
+  {
+    "complaint": "Monkey menace has increased, they are entering houses and stealing food.",
+    "expectedDepartment": "LIVESTOCK",
+    "expectedUrgency": "MEDIUM",
+    "expectedPattern": "Public Nuisance",
+    "reason": "Management of wild/stray animal issues."
+  },
+  {
+    "complaint": "My business tax was paid online but the system still shows as unpaid.",
+    "expectedDepartment": "REVENUE",
+    "expectedUrgency": "MEDIUM",
+    "expectedPattern": "Financial/Tax",
+    "reason": "Revenue management and payment reconciliation."
+  },
+  {
+    "complaint": "Riverbank area is being filled with soil by a private contractor to build a party palace.",
+    "expectedDepartment": "LAND_PROT",
+    "expectedUrgency": "CRITICAL",
+    "expectedPattern": "Public Land Encroachment",
+    "reason": "Riverbed protection and public land safeguarding."
+  },
+  {
+    "complaint": "Ambulance service number 102 is not responding to calls in Budhanilkantha.",
+    "expectedDepartment": "HEALTH",
+    "expectedUrgency": "CRITICAL",
+    "expectedPattern": "Service Delay",
+    "reason": "Emergency health service availability."
+  },
+  {
+    "complaint": "Heavy rain caused a big tree to fall and block the road to Deuba Chowk.",
+    "expectedDepartment": "DISASTER",
+    "expectedUrgency": "HIGH",
+    "expectedPattern": "Safety/Emergency",
+    "reason": "Emergency road clearance (Disaster mandate)."
+  },
+  {
+    "complaint": "Market shops are using banned plastic bags everywhere.",
+    "expectedDepartment": "ENV",
+    "expectedUrgency": "MEDIUM",
+    "expectedPattern": "Enforcement",
+    "reason": "Plastic ban enforcement (Environment mandate)."
+  },
+  {
+    "complaint": "Scholarship list of private schools has not been published yet.",
+    "expectedDepartment": "EDU_YOUTH",
+    "expectedUrgency": "MEDIUM",
+    "expectedPattern": "Service Delay",
+    "reason": "Educational oversight and social inclusion."
+  },
+  {
+    "complaint": "Public well (kuwa) is being closed by a neighbor saying it is in his land, but it is for the community.",
+    "expectedDepartment": "LAND_PROT",
+    "expectedUrgency": "HIGH",
+    "expectedPattern": "Public Land Encroachment",
+    "reason": "Protection of public assets and utilities."
+  },
+  {
+    "complaint": "Neighbor is throwing garbage over the wall into my garden.",
+    "expectedDepartment": "JUDICIAL",
+    "expectedUrgency": "LOW",
+    "expectedPattern": "Legal Dispute",
+    "reason": "Neighbor conflict requiring mediation."
+  },
+  {
+    "complaint": "Business registration renewal fee has increased significantly without notice.",
+    "expectedDepartment": "REVENUE",
+    "expectedUrgency": "LOW",
+    "expectedPattern": "Financial/Tax",
+    "reason": "Revenue policy and fee disputes."
+  },
+  {
+    "complaint": "Municipal website 'Reports' section is showing 404 error for all files.",
+    "expectedDepartment": "IT",
+    "expectedUrgency": "LOW",
+    "expectedPattern": "Digital Service Failure",
+    "reason": "Web content and server maintenance."
+  },
+  {
+    "complaint": "Road construction halted for 6 months, dust is making everyone sick.",
+    "expectedDepartment": "UDI",
+    "expectedUrgency": "HIGH",
+    "expectedPattern": "Service Delay",
+    "reason": "Infrastructure project management and road safety."
+  }
+]

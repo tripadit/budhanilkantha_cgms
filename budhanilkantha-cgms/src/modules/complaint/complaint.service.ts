@@ -196,6 +196,32 @@ export class ComplaintService {
         },
       });
 
+      const isDeptChanged = dto.departmentId && dto.departmentId !== complaint.departmentId;
+      const isOfficerChanged = dto.officerId && dto.officerId !== complaint.officerId;
+
+      if (isDeptChanged || isOfficerChanged) {
+        const currentRouting = await tx.complaintRouting.findFirst({
+          where: { complaintId: id, isCurrent: true },
+        });
+
+        if (currentRouting) {
+          await tx.routingFeedback.create({
+            data: {
+              complaintRoutingId: currentRouting.id,
+              originalDepartmentId: complaint.departmentId,
+              finalDepartmentId: dto.departmentId || complaint.departmentId,
+              originalOfficerId: complaint.officerId,
+              finalOfficerId: dto.officerId || complaint.officerId,
+              feedbackType: isDeptChanged ? 'DEPARTMENT_REASSIGNMENT' : 'OFFICER_REASSIGNMENT',
+              feedbackCategory: isDeptChanged ? 'MISROUTED_DEPARTMENT' : 'WRONG_OFFICER',
+              feedbackReason: dto.comment || 'Manual status update correction',
+              comment: dto.comment,
+              createdById: actorId,
+            },
+          });
+        }
+      }
+
       await tx.complaintTimeline.create({
         data: {
           complaintId: id,

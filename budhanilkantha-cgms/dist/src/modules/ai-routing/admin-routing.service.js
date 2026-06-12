@@ -220,6 +220,24 @@ let AdminRoutingService = class AdminRoutingService {
                     aiUrgency: current.aiUrgency,
                 },
             });
+            const isDeptChanged = current.targetDepartmentId !== dto.targetDepartmentId;
+            const isOfficerChanged = current.targetOfficerId !== targetOfficerId;
+            if (isDeptChanged || isOfficerChanged) {
+                await tx.routingFeedback.create({
+                    data: {
+                        complaintRoutingId: current.id,
+                        originalDepartmentId: current.targetDepartmentId,
+                        finalDepartmentId: dto.targetDepartmentId,
+                        originalOfficerId: current.targetOfficerId,
+                        finalOfficerId: targetOfficerId,
+                        feedbackType: isDeptChanged ? 'DEPARTMENT_REASSIGNMENT' : 'OFFICER_REASSIGNMENT',
+                        feedbackCategory: isDeptChanged ? 'MISROUTED_DEPARTMENT' : 'WRONG_OFFICER',
+                        feedbackReason: dto.reason,
+                        comment: dto.reason,
+                        createdById: actorId,
+                    },
+                });
+            }
             await tx.complaint.update({
                 where: { id: complaintId },
                 data: {

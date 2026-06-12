@@ -16,6 +16,10 @@ const routing_processor_1 = require("./routing.processor");
 const ai_routing_listener_1 = require("./ai-routing.listener");
 const admin_routing_controller_1 = require("./admin-routing.controller");
 const auth_module_1 = require("../auth/auth.module");
+const deterministic_routing_service_1 = require("./deterministic-routing.service");
+const routing_metrics_service_1 = require("./services/routing-metrics.service");
+const routing_metrics_controller_1 = require("./controllers/routing-metrics.controller");
+const drift_detection_service_1 = require("./services/drift-detection.service");
 let AiRoutingModule = class AiRoutingModule {
 };
 exports.AiRoutingModule = AiRoutingModule;
@@ -27,15 +31,18 @@ exports.AiRoutingModule = AiRoutingModule = __decorate([
                 name: 'routing-queue',
             }),
         ],
-        controllers: [admin_routing_controller_1.AdminRoutingController],
+        controllers: [admin_routing_controller_1.AdminRoutingController, routing_metrics_controller_1.RoutingMetricsController],
         providers: [
             ai_routing_service_1.AiRoutingService,
             admin_routing_service_1.AdminRoutingService,
             officer_assignment_service_1.OfficerAssignmentService,
             routing_processor_1.RoutingProcessor,
             ai_routing_listener_1.AiRoutingListener,
+            deterministic_routing_service_1.DeterministicRoutingService,
+            routing_metrics_service_1.RoutingMetricsService,
+            drift_detection_service_1.DriftDetectionService,
         ],
-        exports: [ai_routing_service_1.AiRoutingService, admin_routing_service_1.AdminRoutingService],
+        exports: [ai_routing_service_1.AiRoutingService, admin_routing_service_1.AdminRoutingService, deterministic_routing_service_1.DeterministicRoutingService, routing_metrics_service_1.RoutingMetricsService, drift_detection_service_1.DriftDetectionService],
     })
 ], AiRoutingModule);
 //# sourceMappingURL=ai-routing.module.js.map

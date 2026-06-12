@@ -49,11 +49,11 @@ export class RoutingProcessor extends WorkerHost {
         `AI routing failed for complaint ${complaintId}. Falling back to Administration.`,
       );
       const adminDept = await this.prisma.department.findUnique({
-        where: { code: 'ADMINISTRATION' },
+        where: { code: 'ADMIN' },
       });
       if (!adminDept) {
         throw new Error(
-          'Critical Error: ADMINISTRATION department not found for fallback routing',
+          'Critical Error: ADMIN department not found for fallback routing',
         );
       }
       targetDepartmentId = adminDept.id;
@@ -151,7 +151,7 @@ export class RoutingProcessor extends WorkerHost {
     // If retries are exhausted (job.attemptsMade is incremented before processing)
     if (job.attemptsMade >= (job.opts.attempts || 1)) {
       this.logger.warn(
-        `Job ${job.id} exhausted all retries. Executing terminal fallback to ADMINISTRATION.`,
+        `Job ${job.id} exhausted all retries. Executing terminal fallback to ADMIN.`,
       );
 
       try {
@@ -165,7 +165,7 @@ export class RoutingProcessor extends WorkerHost {
           currentRouting.status === RoutingStatus.PENDING_AI
         ) {
           const adminDept = await this.prisma.department.findUnique({
-            where: { code: 'ADMINISTRATION' },
+            where: { code: 'ADMIN' },
           });
 
           if (adminDept) {

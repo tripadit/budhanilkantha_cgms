@@ -42,6 +42,8 @@ let ComplaintController = class ComplaintController {
             category: data.category,
             location: data.location,
             wardNumber: data.wardNumber ? Number(data.wardNumber) : undefined,
+            latitude: data.latitude ? Number(data.latitude) : undefined,
+            longitude: data.longitude ? Number(data.longitude) : undefined,
             priority: data.priority,
         };
         return this.complaintService.create(citizenId, createDto, files);
@@ -52,6 +54,9 @@ let ComplaintController = class ComplaintController {
     async getMyComplaints(req) {
         const citizenId = req.user.id;
         return this.complaintService.getCitizenComplaints(citizenId);
+    }
+    async getMapData(query) {
+        return this.complaintService.getMapData(query);
     }
     async getStats() {
         return this.complaintService.getStats();
@@ -111,6 +116,15 @@ __decorate([
     __metadata("design:paramtypes", [Object]),
     __metadata("design:returntype", Promise)
 ], ComplaintController.prototype, "getMyComplaints", null);
+__decorate([
+    (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard),
+    (0, common_1.Get)('map'),
+    (0, swagger_1.ApiOperation)({ summary: 'Get geocoded complaints for mapping' }),
+    __param(0, (0, common_1.Query)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Object]),
+    __metadata("design:returntype", Promise)
+], ComplaintController.prototype, "getMapData", null);
 __decorate([
     (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard),
     (0, common_1.Get)('stats'),

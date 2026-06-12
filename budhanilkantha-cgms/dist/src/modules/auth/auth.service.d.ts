@@ -20,13 +20,13 @@ export declare class AuthService {
             id: string;
             createdAt: Date;
             updatedAt: Date;
+            departmentId: string | null;
             phoneNumber: string;
             email: string | null;
             fullName: string;
             role: import(".prisma/client").$Enums.Role;
             password: string | null;
             wardNumber: number | null;
-            departmentId: string | null;
             lastAssignedAt: Date | null;
         };
     }>;

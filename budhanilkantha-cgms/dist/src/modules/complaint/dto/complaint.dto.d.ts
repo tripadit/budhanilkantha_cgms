@@ -5,6 +5,8 @@ export declare class CreateComplaintDto {
     category: string;
     wardNumber?: any;
     location?: string;
+    latitude?: number;
+    longitude?: number;
     priority?: Priority;
 }
 export declare class UpdateComplaintStatusDto {

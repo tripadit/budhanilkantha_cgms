@@ -13,12 +13,15 @@ exports.UpdateComplaintStatusDto = exports.CreateComplaintDto = void 0;
 const class_validator_1 = require("class-validator");
 const swagger_1 = require("@nestjs/swagger");
 const client_1 = require("@prisma/client");
+const class_transformer_1 = require("class-transformer");
 class CreateComplaintDto {
     title;
     description;
     category;
     wardNumber;
     location;
+    latitude;
+    longitude;
     priority;
 }
 exports.CreateComplaintDto = CreateComplaintDto;
@@ -51,6 +54,20 @@ __decorate([
     (0, class_validator_1.IsOptional)(),
     __metadata("design:type", String)
 ], CreateComplaintDto.prototype, "location", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({ example: 27.7695, required: false }),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsNumber)(),
+    (0, class_transformer_1.Type)(() => Number),
+    __metadata("design:type", Number)
+], CreateComplaintDto.prototype, "latitude", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({ example: 85.3582, required: false }),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsNumber)(),
+    (0, class_transformer_1.Type)(() => Number),
+    __metadata("design:type", Number)
+], CreateComplaintDto.prototype, "longitude", void 0);
 __decorate([
     (0, swagger_1.ApiProperty)({ enum: client_1.Priority, example: client_1.Priority.MEDIUM }),
     (0, class_validator_1.IsOptional)(),

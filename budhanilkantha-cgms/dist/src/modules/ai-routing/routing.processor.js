@@ -47,10 +47,10 @@ let RoutingProcessor = RoutingProcessor_1 = class RoutingProcessor extends bullm
         if (aiResult.status === client_1.RoutingStatus.FAILED_AI) {
             this.logger.log(`AI routing failed for complaint ${complaintId}. Falling back to Administration.`);
             const adminDept = await this.prisma.department.findUnique({
-                where: { code: 'ADMINISTRATION' },
+                where: { code: 'ADMIN' },
             });
             if (!adminDept) {
-                throw new Error('Critical Error: ADMINISTRATION department not found for fallback routing');
+                throw new Error('Critical Error: ADMIN department not found for fallback routing');
             }
             targetDepartmentId = adminDept.id;
         }
@@ -109,7 +109,7 @@ let RoutingProcessor = RoutingProcessor_1 = class RoutingProcessor extends bullm
     async onFailed(job, error) {
         this.logger.error(`Routing job ${job.id} failed: ${error.message}`);
         if (job.attemptsMade >= (job.opts.attempts || 1)) {
-            this.logger.warn(`Job ${job.id} exhausted all retries. Executing terminal fallback to ADMINISTRATION.`);
+            this.logger.warn(`Job ${job.id} exhausted all retries. Executing terminal fallback to ADMIN.`);
             try {
                 const { complaintId } = job.data;
                 const currentRouting = await this.prisma.complaintRouting.findFirst({
@@ -118,7 +118,7 @@ let RoutingProcessor = RoutingProcessor_1 = class RoutingProcessor extends bullm
                 if (!currentRouting ||
                     currentRouting.status === client_1.RoutingStatus.PENDING_AI) {
                     const adminDept = await this.prisma.department.findUnique({
-                        where: { code: 'ADMINISTRATION' },
+                        where: { code: 'ADMIN' },
                     });
                     if (adminDept) {
                         const officerId = await this.officerAssignmentService.findLeastWorkloadOfficer(adminDept.id);

@@ -5,8 +5,8 @@ export declare class NotificationService {
     create(userId: string, title: string, message: string, type?: string): Promise<{
         id: string;
         createdAt: Date;
-        type: string;
         title: string;
+        type: string;
         message: string;
         isRead: boolean;
         userId: string;
@@ -14,8 +14,8 @@ export declare class NotificationService {
     findAll(userId: string): Promise<{
         id: string;
         createdAt: Date;
-        type: string;
         title: string;
+        type: string;
         message: string;
         isRead: boolean;
         userId: string;
@@ -23,8 +23,8 @@ export declare class NotificationService {
     markAsRead(id: string): Promise<{
         id: string;
         createdAt: Date;
-        type: string;
         title: string;
+        type: string;
         message: string;
         isRead: boolean;
         userId: string;

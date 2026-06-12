@@ -38,6 +38,8 @@ let ComplaintService = class ComplaintService {
                     description: dto.description,
                     category: dto.category,
                     location: dto.location,
+                    latitude: dto.latitude,
+                    longitude: dto.longitude,
                     wardNumber: dto.wardNumber ? Number(dto.wardNumber) : null,
                     priority: dto.priority || client_1.Priority.MEDIUM,
                     trackingNumber,
@@ -171,6 +173,29 @@ let ComplaintService = class ComplaintService {
                     departmentId: dto.departmentId || undefined,
                 },
             });
+            const isDeptChanged = dto.departmentId && dto.departmentId !== complaint.departmentId;
+            const isOfficerChanged = dto.officerId && dto.officerId !== complaint.officerId;
+            if (isDeptChanged || isOfficerChanged) {
+                const currentRouting = await tx.complaintRouting.findFirst({
+                    where: { complaintId: id, isCurrent: true },
+                });
+                if (currentRouting) {
+                    await tx.routingFeedback.create({
+                        data: {
+                            complaintRoutingId: currentRouting.id,
+                            originalDepartmentId: complaint.departmentId,
+                            finalDepartmentId: dto.departmentId || complaint.departmentId,
+                            originalOfficerId: complaint.officerId,
+                            finalOfficerId: dto.officerId || complaint.officerId,
+                            feedbackType: isDeptChanged ? 'DEPARTMENT_REASSIGNMENT' : 'OFFICER_REASSIGNMENT',
+                            feedbackCategory: isDeptChanged ? 'MISROUTED_DEPARTMENT' : 'WRONG_OFFICER',
+                            feedbackReason: dto.comment || 'Manual status update correction',
+                            comment: dto.comment,
+                            createdById: actorId,
+                        },
+                    });
+                }
+            }
             await tx.complaintTimeline.create({
                 data: {
                     complaintId: id,
@@ -201,6 +226,38 @@ let ComplaintService = class ComplaintService {
             where: { citizenId },
             include: { officer: { select: { fullName: true } }, department: true },
             orderBy: { createdAt: 'desc' },
+        });
+    }
+    async getMapData(filters) {
+        const where = {
+            latitude: { not: null },
+            longitude: { not: null },
+        };
+        if (filters.status)
+            where.status = filters.status;
+        if (filters.category)
+            where.category = filters.category;
+        if (filters.departmentId)
+            where.departmentId = filters.departmentId;
+        if (filters.wardNumber)
+            where.wardNumber = parseInt(filters.wardNumber);
+        return this.prisma.complaint.findMany({
+            where,
+            select: {
+                id: true,
+                trackingNumber: true,
+                title: true,
+                category: true,
+                status: true,
+                priority: true,
+                latitude: true,
+                longitude: true,
+                department: {
+                    select: {
+                        name: true,
+                    },
+                },
+            },
         });
     }
 };

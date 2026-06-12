@@ -5,8 +5,8 @@ export declare class NotificationController {
     findAll(req: any): Promise<{
         id: string;
         createdAt: Date;
-        type: string;
         title: string;
+        type: string;
         message: string;
         isRead: boolean;
         userId: string;
@@ -14,8 +14,8 @@ export declare class NotificationController {
     markAsRead(id: string): Promise<{
         id: string;
         createdAt: Date;
-        type: string;
         title: string;
+        type: string;
         message: string;
         isRead: boolean;
         userId: string;

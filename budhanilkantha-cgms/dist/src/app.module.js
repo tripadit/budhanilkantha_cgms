@@ -11,6 +11,8 @@ const common_1 = require("@nestjs/common");
 const config_1 = require("@nestjs/config");
 const event_emitter_1 = require("@nestjs/event-emitter");
 const bullmq_1 = require("@nestjs/bullmq");
+const throttler_1 = require("@nestjs/throttler");
+const core_1 = require("@nestjs/core");
 const common_module_1 = require("./common/common.module");
 const auth_module_1 = require("./modules/auth/auth.module");
 const user_module_1 = require("./modules/user/user.module");
@@ -29,6 +31,10 @@ exports.AppModule = AppModule = __decorate([
                 isGlobal: true,
                 envFilePath: (0, path_1.join)(__dirname, '..', '.env'),
             }),
+            throttler_1.ThrottlerModule.forRoot([{
+                    ttl: 60000,
+                    limit: 60,
+                }]),
             event_emitter_1.EventEmitterModule.forRoot(),
             bullmq_1.BullModule.forRootAsync({
                 imports: [config_1.ConfigModule],
@@ -47,6 +53,12 @@ exports.AppModule = AppModule = __decorate([
             department_module_1.DepartmentModule,
             notification_module_1.NotificationModule,
             ai_routing_module_1.AiRoutingModule,
+        ],
+        providers: [
+            {
+                provide: core_1.APP_GUARD,
+                useClass: throttler_1.ThrottlerGuard,
+            },
         ],
     })
 ], AppModule);

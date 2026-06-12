@@ -8,26 +8,28 @@ export declare class ComplaintController {
         description: string;
         createdAt: Date;
         updatedAt: Date;
-        wardNumber: number | null;
         departmentId: string | null;
-        title: string;
+        wardNumber: number | null;
         trackingNumber: string;
+        title: string;
         status: import(".prisma/client").$Enums.ComplaintStatus;
         priority: import(".prisma/client").$Enums.Priority;
-        citizenId: string;
-        officerId: string | null;
         category: string;
         location: string | null;
+        latitude: number | null;
+        longitude: number | null;
+        citizenId: string;
+        officerId: string | null;
     }>;
     findAll(query: any): Promise<({
         department: {
             id: string;
             name: string;
-            code: string;
             description: string | null;
             headId: string | null;
             createdAt: Date;
             updatedAt: Date;
+            code: string;
         } | null;
         citizen: {
             phoneNumber: string;
@@ -41,26 +43,28 @@ export declare class ComplaintController {
         description: string;
         createdAt: Date;
         updatedAt: Date;
-        wardNumber: number | null;
         departmentId: string | null;
-        title: string;
+        wardNumber: number | null;
         trackingNumber: string;
+        title: string;
         status: import(".prisma/client").$Enums.ComplaintStatus;
         priority: import(".prisma/client").$Enums.Priority;
-        citizenId: string;
-        officerId: string | null;
         category: string;
         location: string | null;
+        latitude: number | null;
+        longitude: number | null;
+        citizenId: string;
+        officerId: string | null;
     })[]>;
     getMyComplaints(req: any): Promise<({
         department: {
             id: string;
             name: string;
-            code: string;
             description: string | null;
             headId: string | null;
             createdAt: Date;
             updatedAt: Date;
+            code: string;
         } | null;
         officer: {
             fullName: string;
@@ -70,17 +74,32 @@ export declare class ComplaintController {
         description: string;
         createdAt: Date;
         updatedAt: Date;
-        wardNumber: number | null;
         departmentId: string | null;
-        title: string;
+        wardNumber: number | null;
         trackingNumber: string;
+        title: string;
         status: import(".prisma/client").$Enums.ComplaintStatus;
         priority: import(".prisma/client").$Enums.Priority;
-        citizenId: string;
-        officerId: string | null;
         category: string;
         location: string | null;
+        latitude: number | null;
+        longitude: number | null;
+        citizenId: string;
+        officerId: string | null;
     })[]>;
+    getMapData(query: any): Promise<{
+        department: {
+            name: string;
+        } | null;
+        id: string;
+        trackingNumber: string;
+        title: string;
+        status: import(".prisma/client").$Enums.ComplaintStatus;
+        priority: import(".prisma/client").$Enums.Priority;
+        category: string;
+        latitude: number | null;
+        longitude: number | null;
+    }[]>;
     getStats(): Promise<{
         total: number;
         status: {};
@@ -100,11 +119,11 @@ export declare class ComplaintController {
         department: {
             id: string;
             name: string;
-            code: string;
             description: string | null;
             headId: string | null;
             createdAt: Date;
             updatedAt: Date;
+            code: string;
         } | null;
         tickets: {
             id: string;
@@ -118,16 +137,9 @@ export declare class ComplaintController {
         feedback: {
             id: string;
             createdAt: Date;
-            complaintId: string;
             comment: string | null;
+            complaintId: string;
             rating: number;
-        } | null;
-        citizen: {
-            phoneNumber: string;
-            fullName: string;
-        };
-        officer: {
-            fullName: string;
         } | null;
         attachments: {
             id: string;
@@ -137,12 +149,19 @@ export declare class ComplaintController {
             fileName: string;
             fileType: string;
         }[];
+        citizen: {
+            phoneNumber: string;
+            fullName: string;
+        };
+        officer: {
+            fullName: string;
+        } | null;
         timeline: {
             id: string;
             createdAt: Date;
             status: import(".prisma/client").$Enums.ComplaintStatus;
-            complaintId: string;
             comment: string | null;
+            complaintId: string;
             actorId: string | null;
         }[];
     } & {
@@ -150,31 +169,35 @@ export declare class ComplaintController {
         description: string;
         createdAt: Date;
         updatedAt: Date;
-        wardNumber: number | null;
         departmentId: string | null;
-        title: string;
+        wardNumber: number | null;
         trackingNumber: string;
+        title: string;
         status: import(".prisma/client").$Enums.ComplaintStatus;
         priority: import(".prisma/client").$Enums.Priority;
-        citizenId: string;
-        officerId: string | null;
         category: string;
         location: string | null;
+        latitude: number | null;
+        longitude: number | null;
+        citizenId: string;
+        officerId: string | null;
     }>;
     updateStatus(req: any, id: string, updateStatusDto: UpdateComplaintStatusDto): Promise<{
         id: string;
         description: string;
         createdAt: Date;
         updatedAt: Date;
-        wardNumber: number | null;
         departmentId: string | null;
-        title: string;
+        wardNumber: number | null;
         trackingNumber: string;
+        title: string;
         status: import(".prisma/client").$Enums.ComplaintStatus;
         priority: import(".prisma/client").$Enums.Priority;
-        citizenId: string;
-        officerId: string | null;
         category: string;
         location: string | null;
+        latitude: number | null;
+        longitude: number | null;
+        citizenId: string;
+        officerId: string | null;
     }>;
 }
