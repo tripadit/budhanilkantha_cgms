@@ -16,6 +16,9 @@ import { ComplaintService } from './complaint.service';
 import {
   CreateComplaintDto,
   UpdateComplaintStatusDto,
+  AddEvidenceDto,
+  VerifyResolutionDto,
+  SubmitFeedbackDto,
 } from './dto/complaint.dto';
 import {
   ApiTags,
@@ -96,8 +99,8 @@ export class ComplaintController {
   @UseGuards(JwtAuthGuard)
   @Get()
   @ApiOperation({ summary: 'Get all complaints (with filters)' })
-  async findAll(@Query() query: any) {
-    return this.complaintService.findAll(query);
+  async findAll(@Request() req: any, @Query() query: any) {
+    return this.complaintService.findAll(req.user, query);
   }
 
   @UseGuards(JwtAuthGuard)
@@ -106,6 +109,23 @@ export class ComplaintController {
   async getMyComplaints(@Request() req: any) {
     const citizenId = req.user.id;
     return this.complaintService.getCitizenComplaints(citizenId);
+  }
+
+  @UseGuards(JwtAuthGuard)
+  @Get('officer-stats')
+  @ApiOperation({ summary: 'Get dashboard stats for officer/dept head' })
+  async getOfficerStats(@Request() req: any) {
+    return this.complaintService.getOfficerDashboardStats(
+      req.user.id,
+      req.user.role,
+      req.user.departmentId,
+    );
+  }
+
+  @Get('track/:token')
+  @ApiOperation({ summary: 'Public tracking by token' })
+  async findByToken(@Param('token') token: string) {
+    return this.complaintService.findByToken(token);
   }
 
   @UseGuards(JwtAuthGuard)
@@ -145,5 +165,43 @@ export class ComplaintController {
       actorRole,
       updateStatusDto,
     );
+  }
+
+  @UseGuards(JwtAuthGuard)
+  @Post(':id/evidence')
+  @ApiConsumes('multipart/form-data')
+  @ApiOperation({ summary: 'Upload resolution evidence' })
+  @UseInterceptors(
+    FilesInterceptor('evidence', 5, {
+      storage: diskStorage({
+        destination: './uploads',
+        filename: (req, file, cb) => {
+          const uniqueSuffix = Date.now() + '-' + Math.round(Math.random() * 1e9);
+          cb(null, `evidence-${uniqueSuffix}${extname(file.originalname)}`);
+        },
+      }),
+    }),
+  )
+  async addEvidence(
+    @Request() req: any,
+    @Param('id') id: string,
+    @Body() body: AddEvidenceDto,
+    @UploadedFiles() files: any[],
+  ) {
+    return this.complaintService.addEvidence(id, req.user.id, body, files);
+  }
+
+  @UseGuards(JwtAuthGuard)
+  @Post(':id/verify')
+  @ApiOperation({ summary: 'Citizen verify resolution' })
+  async verifyResolution(@Request() req: any, @Param('id') id: string, @Body() dto: VerifyResolutionDto) {
+    return this.complaintService.verifyResolution(id, req.user.id, dto.status, dto.comment);
+  }
+
+  @UseGuards(JwtAuthGuard)
+  @Post(':id/feedback')
+  @ApiOperation({ summary: 'Citizen submit feedback' })
+  async submitFeedback(@Request() req: any, @Param('id') id: string, @Body() dto: SubmitFeedbackDto) {
+    return this.complaintService.submitFeedback(id, req.user.id, dto.rating, dto.comment);
   }
 }

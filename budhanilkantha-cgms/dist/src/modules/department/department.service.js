@@ -12,6 +12,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.DepartmentService = void 0;
 const common_1 = require("@nestjs/common");
 const prisma_service_1 = require("../../common/services/prisma.service");
+const client_1 = require("@prisma/client");
 let DepartmentService = class DepartmentService {
     prisma;
     constructor(prisma) {
@@ -22,20 +23,51 @@ let DepartmentService = class DepartmentService {
     }
     async findAll() {
         return this.prisma.department.findMany({
-            include: { _count: { select: { users: true, complaints: true } } },
+            include: {
+                _count: { select: { users: true, complaints: true } },
+                users: {
+                    where: { role: client_1.Role.DEPARTMENT_HEAD },
+                    select: { id: true, fullName: true },
+                },
+            },
         });
     }
     async findOne(id) {
         const department = await this.prisma.department.findUnique({
             where: { id },
-            include: { users: true, slas: true },
+            include: {
+                users: true,
+                slas: true,
+            },
         });
         if (!department)
             throw new common_1.NotFoundException('Department not found');
         return department;
     }
     async update(id, dto) {
-        return this.prisma.department.update({ where: { id }, data: dto });
+        return this.prisma.$transaction(async (tx) => {
+            const currentDept = await tx.department.findUnique({ where: { id } });
+            if (!currentDept)
+                throw new common_1.NotFoundException('Department not found');
+            if (dto.headId && dto.headId !== currentDept.headId) {
+                if (currentDept.headId) {
+                    const otherDeptsWithSameHead = await tx.department.count({
+                        where: { headId: currentDept.headId, id: { not: id } }
+                    });
+                    if (otherDeptsWithSameHead === 0) {
+                        await tx.user.update({
+                            where: { id: currentDept.headId },
+                            data: { role: client_1.Role.OFFICER }
+                        });
+                    }
+                }
+                await tx.user.update({
+                    where: { id: dto.headId },
+                    data: { role: client_1.Role.DEPARTMENT_HEAD, departmentId: id }
+                });
+            }
+            return tx.department.update({ where: { id }, data: dto });
+        });
     }
     async remove(id) {
         return this.prisma.department.delete({ where: { id } });

@@ -5,38 +5,48 @@ export declare class UserService {
     constructor(prisma: PrismaService);
     create(dto: CreateUserDto): Promise<{
         id: string;
+        email: string | null;
         createdAt: Date;
         updatedAt: Date;
         departmentId: string | null;
         phoneNumber: string;
-        email: string | null;
         fullName: string;
         role: import(".prisma/client").$Enums.Role;
         password: string | null;
         wardNumber: number | null;
+        isActive: boolean;
         lastAssignedAt: Date | null;
     }>;
-    findAll(): Promise<({
+    findAll(filters?: {
+        role?: any;
+        departmentId?: string;
+        isActive?: boolean;
+    }): Promise<({
         department: {
             id: string;
             name: string;
             description: string | null;
             headId: string | null;
+            phone: string | null;
+            email: string | null;
+            officeHours: string | null;
+            emergencyContact: string | null;
             createdAt: Date;
             updatedAt: Date;
             code: string;
         } | null;
     } & {
         id: string;
+        email: string | null;
         createdAt: Date;
         updatedAt: Date;
         departmentId: string | null;
         phoneNumber: string;
-        email: string | null;
         fullName: string;
         role: import(".prisma/client").$Enums.Role;
         password: string | null;
         wardNumber: number | null;
+        isActive: boolean;
         lastAssignedAt: Date | null;
     })[]>;
     findOne(id: string): Promise<{
@@ -45,6 +55,10 @@ export declare class UserService {
             name: string;
             description: string | null;
             headId: string | null;
+            phone: string | null;
+            email: string | null;
+            officeHours: string | null;
+            emergencyContact: string | null;
             createdAt: Date;
             updatedAt: Date;
             code: string;
@@ -62,6 +76,12 @@ export declare class UserService {
             priority: import(".prisma/client").$Enums.Priority;
             category: string;
             location: string | null;
+            slaDeadline: Date | null;
+            slaStatus: import(".prisma/client").$Enums.SlaStatus;
+            slaBreachedAt: Date | null;
+            publicToken: string | null;
+            verificationStatus: string | null;
+            verifiedAt: Date | null;
             latitude: number | null;
             longitude: number | null;
             citizenId: string;
@@ -69,28 +89,30 @@ export declare class UserService {
         }[];
     } & {
         id: string;
+        email: string | null;
         createdAt: Date;
         updatedAt: Date;
         departmentId: string | null;
         phoneNumber: string;
-        email: string | null;
         fullName: string;
         role: import(".prisma/client").$Enums.Role;
         password: string | null;
         wardNumber: number | null;
+        isActive: boolean;
         lastAssignedAt: Date | null;
     }>;
     findByPhoneNumber(phoneNumber: string): Promise<{
         id: string;
+        email: string | null;
         createdAt: Date;
         updatedAt: Date;
         departmentId: string | null;
         phoneNumber: string;
-        email: string | null;
         fullName: string;
         role: import(".prisma/client").$Enums.Role;
         password: string | null;
         wardNumber: number | null;
+        isActive: boolean;
         lastAssignedAt: Date | null;
     } | null>;
     findOfficers(): Promise<{
@@ -100,31 +122,62 @@ export declare class UserService {
         id: string;
         departmentId: string | null;
         fullName: string;
+        role: import(".prisma/client").$Enums.Role;
     }[]>;
     update(id: string, dto: UpdateUserDto): Promise<{
         id: string;
+        email: string | null;
         createdAt: Date;
         updatedAt: Date;
         departmentId: string | null;
         phoneNumber: string;
-        email: string | null;
         fullName: string;
         role: import(".prisma/client").$Enums.Role;
         password: string | null;
         wardNumber: number | null;
+        isActive: boolean;
+        lastAssignedAt: Date | null;
+    }>;
+    toggleActivation(id: string): Promise<{
+        id: string;
+        email: string | null;
+        createdAt: Date;
+        updatedAt: Date;
+        departmentId: string | null;
+        phoneNumber: string;
+        fullName: string;
+        role: import(".prisma/client").$Enums.Role;
+        password: string | null;
+        wardNumber: number | null;
+        isActive: boolean;
+        lastAssignedAt: Date | null;
+    }>;
+    resetPassword(id: string): Promise<{
+        id: string;
+        email: string | null;
+        createdAt: Date;
+        updatedAt: Date;
+        departmentId: string | null;
+        phoneNumber: string;
+        fullName: string;
+        role: import(".prisma/client").$Enums.Role;
+        password: string | null;
+        wardNumber: number | null;
+        isActive: boolean;
         lastAssignedAt: Date | null;
     }>;
     remove(id: string): Promise<{
         id: string;
+        email: string | null;
         createdAt: Date;
         updatedAt: Date;
         departmentId: string | null;
         phoneNumber: string;
-        email: string | null;
         fullName: string;
         role: import(".prisma/client").$Enums.Role;
         password: string | null;
         wardNumber: number | null;
+        isActive: boolean;
         lastAssignedAt: Date | null;
     }>;
 }

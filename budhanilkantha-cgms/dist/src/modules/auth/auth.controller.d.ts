@@ -10,15 +10,16 @@ export declare class AuthController {
         access_token: string;
         user: {
             id: string;
+            email: string | null;
             createdAt: Date;
             updatedAt: Date;
             departmentId: string | null;
             phoneNumber: string;
-            email: string | null;
             fullName: string;
             role: import(".prisma/client").$Enums.Role;
             password: string | null;
             wardNumber: number | null;
+            isActive: boolean;
             lastAssignedAt: Date | null;
         };
     }>;

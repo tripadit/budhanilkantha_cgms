@@ -18,6 +18,7 @@ const user_service_1 = require("./user.service");
 const user_dto_1 = require("./dto/user.dto");
 const swagger_1 = require("@nestjs/swagger");
 const jwt_auth_guard_1 = require("../auth/guards/jwt-auth.guard");
+const client_1 = require("@prisma/client");
 let UserController = class UserController {
     userService;
     constructor(userService) {
@@ -26,8 +27,12 @@ let UserController = class UserController {
     async create(createUserDto) {
         return this.userService.create(createUserDto);
     }
-    async findAll() {
-        return this.userService.findAll();
+    async findAll(role, departmentId, isActive) {
+        return this.userService.findAll({
+            role,
+            departmentId,
+            isActive: isActive === 'true' ? true : isActive === 'false' ? false : undefined,
+        });
     }
     async findOfficers() {
         return this.userService.findOfficers();
@@ -37,6 +42,12 @@ let UserController = class UserController {
     }
     async update(id, updateUserDto) {
         return this.userService.update(id, updateUserDto);
+    }
+    async toggleActivation(id) {
+        return this.userService.toggleActivation(id);
+    }
+    async resetPassword(id) {
+        return this.userService.resetPassword(id);
     }
     async remove(id) {
         return this.userService.remove(id);
@@ -55,8 +66,11 @@ __decorate([
     (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard),
     (0, common_1.Get)(),
     (0, swagger_1.ApiOperation)({ summary: 'Get all users' }),
+    __param(0, (0, common_1.Query)('role')),
+    __param(1, (0, common_1.Query)('departmentId')),
+    __param(2, (0, common_1.Query)('isActive')),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", []),
+    __metadata("design:paramtypes", [String, String, String]),
     __metadata("design:returntype", Promise)
 ], UserController.prototype, "findAll", null);
 __decorate([
@@ -85,6 +99,24 @@ __decorate([
     __metadata("design:paramtypes", [String, user_dto_1.UpdateUserDto]),
     __metadata("design:returntype", Promise)
 ], UserController.prototype, "update", null);
+__decorate([
+    (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard),
+    (0, common_1.Patch)(':id/toggle-activation'),
+    (0, swagger_1.ApiOperation)({ summary: 'Toggle user active status' }),
+    __param(0, (0, common_1.Param)('id')),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [String]),
+    __metadata("design:returntype", Promise)
+], UserController.prototype, "toggleActivation", null);
+__decorate([
+    (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard),
+    (0, common_1.Patch)(':id/reset-password'),
+    (0, swagger_1.ApiOperation)({ summary: 'Reset user password to default' }),
+    __param(0, (0, common_1.Param)('id')),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [String]),
+    __metadata("design:returntype", Promise)
+], UserController.prototype, "resetPassword", null);
 __decorate([
     (0, common_1.Delete)(':id'),
     (0, swagger_1.ApiOperation)({ summary: 'Delete user' }),

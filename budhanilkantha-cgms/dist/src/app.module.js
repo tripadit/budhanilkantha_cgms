@@ -20,6 +20,9 @@ const complaint_module_1 = require("./modules/complaint/complaint.module");
 const department_module_1 = require("./modules/department/department.module");
 const notification_module_1 = require("./modules/notification/notification.module");
 const ai_routing_module_1 = require("./modules/ai-routing/ai-routing.module");
+const sla_module_1 = require("./modules/sla/sla.module");
+const performance_module_1 = require("./modules/performance/performance.module");
+const ai_copilot_module_1 = require("./modules/ai-copilot/ai-copilot.module");
 const path_1 = require("path");
 let AppModule = class AppModule {
 };
@@ -53,6 +56,9 @@ exports.AppModule = AppModule = __decorate([
             department_module_1.DepartmentModule,
             notification_module_1.NotificationModule,
             ai_routing_module_1.AiRoutingModule,
+            sla_module_1.SlaModule,
+            performance_module_1.PerformanceModule,
+            ai_copilot_module_1.AiCopilotModule,
         ],
         providers: [
             {

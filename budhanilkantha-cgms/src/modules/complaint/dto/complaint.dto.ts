@@ -1,4 +1,4 @@
-import { IsString, IsOptional, IsNumber } from 'class-validator';
+import { IsString, IsOptional, IsNumber, IsNotEmpty, IsEnum, Min, Max } from 'class-validator';
 import { ApiProperty } from '@nestjs/swagger';
 import { Priority } from '@prisma/client';
 import { Type } from 'class-transformer';
@@ -63,4 +63,36 @@ export class UpdateComplaintStatusDto {
   @ApiProperty({ example: 'uuid-of-department' })
   @IsOptional()
   departmentId?: string;
+}
+
+export class AddEvidenceDto {
+  @ApiProperty({ example: 'Repair completed. New asphalt laid.' })
+  @IsString()
+  @IsNotEmpty()
+  caption: string;
+}
+
+export class VerifyResolutionDto {
+  @ApiProperty({ example: 'ACCEPTED', enum: ['ACCEPTED', 'REJECTED'] })
+  @IsEnum(['ACCEPTED', 'REJECTED'])
+  status: 'ACCEPTED' | 'REJECTED';
+
+  @ApiProperty({ example: 'Looks good, thank you.' })
+  @IsString()
+  @IsOptional()
+  comment?: string;
+}
+
+export class SubmitFeedbackDto {
+  @ApiProperty({ example: 5, minimum: 1, maximum: 5 })
+  @IsNumber()
+  @Min(1)
+  @Max(5)
+  @Type(() => Number)
+  rating: number;
+
+  @ApiProperty({ example: 'Great service.' })
+  @IsString()
+  @IsOptional()
+  comment?: string;
 }

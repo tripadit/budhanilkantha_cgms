@@ -8,11 +8,19 @@ export declare class DepartmentController {
         name: string;
         description: string | null;
         headId: string | null;
+        phone: string | null;
+        email: string | null;
+        officeHours: string | null;
+        emergencyContact: string | null;
         createdAt: Date;
         updatedAt: Date;
         code: string;
     }>;
     findAll(): Promise<({
+        users: {
+            id: string;
+            fullName: string;
+        }[];
         _count: {
             complaints: number;
             users: number;
@@ -22,6 +30,10 @@ export declare class DepartmentController {
         name: string;
         description: string | null;
         headId: string | null;
+        phone: string | null;
+        email: string | null;
+        officeHours: string | null;
+        emergencyContact: string | null;
         createdAt: Date;
         updatedAt: Date;
         code: string;
@@ -38,15 +50,16 @@ export declare class DepartmentController {
         }[];
         users: {
             id: string;
+            email: string | null;
             createdAt: Date;
             updatedAt: Date;
             departmentId: string | null;
             phoneNumber: string;
-            email: string | null;
             fullName: string;
             role: import(".prisma/client").$Enums.Role;
             password: string | null;
             wardNumber: number | null;
+            isActive: boolean;
             lastAssignedAt: Date | null;
         }[];
     } & {
@@ -54,6 +67,10 @@ export declare class DepartmentController {
         name: string;
         description: string | null;
         headId: string | null;
+        phone: string | null;
+        email: string | null;
+        officeHours: string | null;
+        emergencyContact: string | null;
         createdAt: Date;
         updatedAt: Date;
         code: string;
@@ -63,6 +80,10 @@ export declare class DepartmentController {
         name: string;
         description: string | null;
         headId: string | null;
+        phone: string | null;
+        email: string | null;
+        officeHours: string | null;
+        emergencyContact: string | null;
         createdAt: Date;
         updatedAt: Date;
         code: string;
@@ -72,6 +93,10 @@ export declare class DepartmentController {
         name: string;
         description: string | null;
         headId: string | null;
+        phone: string | null;
+        email: string | null;
+        officeHours: string | null;
+        emergencyContact: string | null;
         createdAt: Date;
         updatedAt: Date;
         code: string;

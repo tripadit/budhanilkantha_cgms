@@ -9,7 +9,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.UpdateComplaintStatusDto = exports.CreateComplaintDto = void 0;
+exports.SubmitFeedbackDto = exports.VerifyResolutionDto = exports.AddEvidenceDto = exports.UpdateComplaintStatusDto = exports.CreateComplaintDto = void 0;
 const class_validator_1 = require("class-validator");
 const swagger_1 = require("@nestjs/swagger");
 const client_1 = require("@prisma/client");
@@ -102,4 +102,49 @@ __decorate([
     (0, class_validator_1.IsOptional)(),
     __metadata("design:type", String)
 ], UpdateComplaintStatusDto.prototype, "departmentId", void 0);
+class AddEvidenceDto {
+    caption;
+}
+exports.AddEvidenceDto = AddEvidenceDto;
+__decorate([
+    (0, swagger_1.ApiProperty)({ example: 'Repair completed. New asphalt laid.' }),
+    (0, class_validator_1.IsString)(),
+    (0, class_validator_1.IsNotEmpty)(),
+    __metadata("design:type", String)
+], AddEvidenceDto.prototype, "caption", void 0);
+class VerifyResolutionDto {
+    status;
+    comment;
+}
+exports.VerifyResolutionDto = VerifyResolutionDto;
+__decorate([
+    (0, swagger_1.ApiProperty)({ example: 'ACCEPTED', enum: ['ACCEPTED', 'REJECTED'] }),
+    (0, class_validator_1.IsEnum)(['ACCEPTED', 'REJECTED']),
+    __metadata("design:type", String)
+], VerifyResolutionDto.prototype, "status", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({ example: 'Looks good, thank you.' }),
+    (0, class_validator_1.IsString)(),
+    (0, class_validator_1.IsOptional)(),
+    __metadata("design:type", String)
+], VerifyResolutionDto.prototype, "comment", void 0);
+class SubmitFeedbackDto {
+    rating;
+    comment;
+}
+exports.SubmitFeedbackDto = SubmitFeedbackDto;
+__decorate([
+    (0, swagger_1.ApiProperty)({ example: 5, minimum: 1, maximum: 5 }),
+    (0, class_validator_1.IsNumber)(),
+    (0, class_validator_1.Min)(1),
+    (0, class_validator_1.Max)(5),
+    (0, class_transformer_1.Type)(() => Number),
+    __metadata("design:type", Number)
+], SubmitFeedbackDto.prototype, "rating", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({ example: 'Great service.' }),
+    (0, class_validator_1.IsString)(),
+    (0, class_validator_1.IsOptional)(),
+    __metadata("design:type", String)
+], SubmitFeedbackDto.prototype, "comment", void 0);
 //# sourceMappingURL=complaint.dto.js.map

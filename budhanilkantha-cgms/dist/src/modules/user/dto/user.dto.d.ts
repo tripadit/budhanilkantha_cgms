@@ -6,6 +6,9 @@ export declare class CreateUserDto {
     role?: Role;
     wardNumber?: number;
     departmentId?: string;
+    isActive?: boolean;
 }
-export declare class UpdateUserDto extends CreateUserDto {
+declare const UpdateUserDto_base: import("@nestjs/common").Type<Partial<CreateUserDto>>;
+export declare class UpdateUserDto extends UpdateUserDto_base {
 }
+export {};

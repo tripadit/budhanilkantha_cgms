@@ -8,8 +8,10 @@ import { ComplaintStatus, Role, Priority, RoutingStatus } from '@prisma/client';
 import {
   CreateComplaintDto,
   UpdateComplaintStatusDto,
+  AddEvidenceDto,
 } from './dto/complaint.dto';
 import { v4 as uuidv4 } from 'uuid';
+import * as crypto from 'crypto';
 import { NotificationService } from '../notification/notification.service';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 
@@ -23,6 +25,7 @@ export class ComplaintService {
 
   async create(citizenId: string, dto: CreateComplaintDto, files: any[] = []) {
     const trackingNumber = `BNK-${Date.now()}-${Math.floor(Math.random() * 1000)}`;
+    const publicToken = crypto.randomBytes(16).toString('hex');
 
     // Debug log
     console.log('ComplaintService.create called with:', {
@@ -43,6 +46,7 @@ export class ComplaintService {
           wardNumber: dto.wardNumber ? Number(dto.wardNumber) : null,
           priority: dto.priority || Priority.MEDIUM,
           trackingNumber,
+          publicToken,
           citizenId,
           status: ComplaintStatus.SUBMITTED,
         },
@@ -81,7 +85,7 @@ export class ComplaintService {
       await this.notificationService.create(
         citizenId,
         'Complaint Submitted',
-        `Your grievance (ID: ${trackingNumber}) has been successfully submitted.`,
+        `Your grievance (ID: ${trackingNumber}) has been successfully submitted. Track it here: /track/${publicToken}`,
       );
 
       // Trigger events
@@ -93,12 +97,22 @@ export class ComplaintService {
     });
   }
 
-  async findAll(filters: any) {
+  async findAll(user: { id: string; role: Role; departmentId?: string }, filters: any) {
     const where: any = {};
+    
+    // RBAC enforcement
+    if (user.role === Role.DEPARTMENT_HEAD) {
+      if (!user.departmentId) throw new BadRequestException('Department head has no department assigned');
+      where.departmentId = user.departmentId;
+    } else if (user.role === Role.OFFICER) {
+      where.officerId = user.id;
+    }
+
+    // Additional filters
     if (filters.status) where.status = filters.status;
     if (filters.priority) where.priority = filters.priority;
-    if (filters.departmentId) where.departmentId = filters.departmentId;
-    if (filters.officerId) where.officerId = filters.officerId;
+    if (filters.departmentId && user.role === Role.ADMIN) where.departmentId = filters.departmentId;
+    if (filters.officerId && (user.role === Role.ADMIN || user.role === Role.DEPARTMENT_HEAD)) where.officerId = filters.officerId;
     if (filters.wardNumber) where.wardNumber = parseInt(filters.wardNumber);
     if (filters.category) where.category = filters.category;
 
@@ -124,10 +138,43 @@ export class ComplaintService {
         attachments: true,
         feedback: true,
         tickets: true,
+        evidence: { include: { uploadedBy: { select: { fullName: true } } } },
+        routingHistory: { 
+          where: { isCurrent: true },
+          include: { targetDepartment: true, targetOfficer: true }
+        }
       },
     });
     if (!complaint) throw new NotFoundException('Complaint not found');
     return complaint;
+  }
+
+  async findByToken(token: string) {
+    const complaint = await this.prisma.complaint.findUnique({
+      where: { publicToken: token },
+      include: {
+        department: true,
+        officer: { select: { fullName: true } },
+        timeline: { orderBy: { createdAt: 'desc' } },
+        evidence: true,
+      }
+    });
+    if (!complaint) throw new NotFoundException('Invalid tracking token');
+    
+    return {
+      id: complaint.id,
+      trackingNumber: complaint.trackingNumber,
+      title: complaint.title,
+      description: complaint.description,
+      status: complaint.status,
+      createdAt: complaint.createdAt,
+      category: complaint.category,
+      department: complaint.department?.name,
+      officer: complaint.officer?.fullName,
+      timeline: complaint.timeline,
+      evidence: complaint.evidence,
+      slaDeadline: complaint.slaDeadline
+    };
   }
 
   async getStats() {
@@ -174,6 +221,120 @@ export class ComplaintService {
       satisfactionScore: feedbackStats._avg.rating || 0,
       totalFeedback: feedbackStats._count.id,
     };
+  }
+
+  async getOfficerDashboardStats(userId: string, role: Role, departmentId?: string) {
+    const where: any = {};
+    if (role === Role.OFFICER) {
+      where.officerId = userId;
+    } else if (role === Role.DEPARTMENT_HEAD) {
+      where.departmentId = departmentId;
+    }
+
+    const totalAssigned = await this.prisma.complaint.count({ where });
+    const resolvedThisMonth = await this.prisma.complaint.count({
+      where: {
+        ...where,
+        status: ComplaintStatus.RESOLVED,
+        updatedAt: { gte: new Date(new Date().getFullYear(), new Date().getMonth(), 1) }
+      }
+    });
+
+    const pendingReview = await this.prisma.complaint.count({
+      where: { ...where, status: ComplaintStatus.SUBMITTED }
+    });
+
+    const inProgress = await this.prisma.complaint.count({
+      where: { ...where, status: ComplaintStatus.IN_PROGRESS }
+    });
+
+    const overdue = await this.prisma.complaint.count({
+      where: {
+        ...where,
+        status: { notIn: [ComplaintStatus.RESOLVED, ComplaintStatus.CLOSED, ComplaintStatus.REJECTED] },
+        // Simple logic for overdue: older than 3 days for demo
+        createdAt: { lt: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000) }
+      }
+    });
+
+    return {
+      totalAssigned,
+      resolvedThisMonth,
+      pendingReview,
+      inProgress,
+      overdue
+    };
+  }
+
+  async addEvidence(complaintId: string, officerId: string, dto: AddEvidenceDto, files: any[]) {
+    const complaint = await this.prisma.complaint.findUnique({ where: { id: complaintId } });
+    if (!complaint) throw new NotFoundException('Complaint not found');
+
+    return this.prisma.$transaction(async (tx) => {
+      const evidence = await tx.resolutionEvidence.createMany({
+        data: files.map(file => ({
+          complaintId,
+          url: `/uploads/${file.filename}`,
+          fileName: file.originalname,
+          fileType: file.mimetype,
+          caption: dto.caption,
+          uploadedById: officerId
+        }))
+      });
+
+      await tx.complaintTimeline.create({
+        data: {
+          complaintId,
+          status: complaint.status,
+          comment: `Evidence uploaded: ${dto.caption}`,
+          actorId: officerId
+        }
+      });
+
+      return evidence;
+    });
+  }
+
+  async verifyResolution(id: string, citizenId: string, status: 'ACCEPTED' | 'REJECTED', comment?: string) {
+    const complaint = await this.prisma.complaint.findFirst({ where: { id, citizenId } });
+    if (!complaint) throw new NotFoundException('Complaint not found');
+
+    const newStatus = status === 'ACCEPTED' ? ComplaintStatus.CLOSED : ComplaintStatus.REOPENED;
+
+    return this.prisma.$transaction(async (tx) => {
+      const updated = await tx.complaint.update({
+        where: { id },
+        data: {
+          status: newStatus,
+          verificationStatus: status,
+          verifiedAt: new Date(),
+        }
+      });
+
+      await tx.complaintTimeline.create({
+        data: {
+          complaintId: id,
+          status: newStatus,
+          comment: `Resolution ${status.toLowerCase()} by citizen. ${comment || ''}`,
+          actorId: citizenId,
+        }
+      });
+
+      return updated;
+    });
+  }
+
+  async submitFeedback(id: string, citizenId: string, rating: number, comment?: string) {
+    const complaint = await this.prisma.complaint.findFirst({ where: { id, citizenId } });
+    if (!complaint) throw new NotFoundException('Complaint not found');
+
+    return this.prisma.feedback.create({
+      data: {
+        complaintId: id,
+        rating,
+        comment
+      }
+    });
   }
 
   async updateStatus(

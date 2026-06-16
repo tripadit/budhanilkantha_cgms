@@ -1,10 +1,11 @@
 generator client {
-  provider = "prisma-client-js"
+  provider        = "prisma-client-js"
+  previewFeatures = ["postgresqlExtensions"]
 }
 
 datasource db {
-  provider = "postgresql"
-  url      = env("DATABASE_URL")
+  provider   = "postgresql"
+  url        = env("DATABASE_URL")
 }
 
 model User {
@@ -16,6 +17,7 @@ model User {
   password          String?
   wardNumber        Int?
   departmentId      String?
+  isActive          Boolean            @default(true)
   createdAt         DateTime           @default(now())
   updatedAt         DateTime           @updatedAt
   lastAssignedAt    DateTime?
@@ -26,7 +28,9 @@ model User {
   targetRoutings    ComplaintRouting[] @relation("TargetOfficer")
   notifications     Notification[]
   tickets           Ticket[]
+  evidence          ResolutionEvidence[]
   department        Department?        @relation(fields: [departmentId], references: [id])
+  createdKnowledge  CopilotKnowledgeBase[] @relation("UserKnowledgeArticles")
 
   @@index([phoneNumber])
   @@index([role])
@@ -37,46 +41,140 @@ model Department {
   name             String             @unique
   description      String?
   headId           String?
+  phone            String?
+  email            String?
+  officeHours      String?
+  emergencyContact String?
   createdAt        DateTime           @default(now())
   updatedAt        DateTime           @updatedAt
   code             String             @unique
   complaints       Complaint[]
   ComplaintRouting ComplaintRouting[]
   slas             SLA[]
+  departmentSla    DepartmentSla?
   users            User[]
+  knowledgeArticles CopilotKnowledgeBase[]
+}
+
+model DepartmentSla {
+  id              String     @id @default(uuid())
+  departmentId    String     @unique
+  targetHours     Int        @default(72)
+  warningHours    Int        @default(48)
+  escalationHours Int        @default(96)
+  isActive        Boolean    @default(true)
+  createdAt       DateTime   @default(now())
+  updatedAt       DateTime   @updatedAt
+  department      Department @relation(fields: [departmentId], references: [id])
 }
 
 model Complaint {
-  id             String              @id @default(uuid())
-  trackingNumber String              @unique
-  title          String
-  description    String
-  status         ComplaintStatus     @default(SUBMITTED)
-  priority       Priority            @default(MEDIUM)
-  citizenId      String
-  officerId      String?
-  departmentId   String?
-  category       String
-  wardNumber     Int?
-  location       String?
-  createdAt      DateTime            @default(now())
-  updatedAt      DateTime            @updatedAt
-  latitude       Float?
-  longitude      Float?
-  attachments    Attachment[]
-  citizen        User                @relation("CitizenComplaints", fields: [citizenId], references: [id])
-  department     Department?         @relation(fields: [departmentId], references: [id])
-  officer        User?               @relation("OfficerComplaints", fields: [officerId], references: [id])
-  routingHistory ComplaintRouting[]
-  timeline       ComplaintTimeline[]
-  escalations    Escalation[]
-  feedback       Feedback?
-  tickets        Ticket[]
+  id                 String              @id @default(uuid())
+  trackingNumber     String              @unique
+  title              String
+  description        String
+  status             ComplaintStatus     @default(SUBMITTED)
+  priority           Priority            @default(MEDIUM)
+  citizenId          String
+  officerId          String?
+  departmentId       String?
+  category           String
+  wardNumber         Int?
+  location           String?
+  slaDeadline        DateTime?
+  slaStatus          SlaStatus           @default(ON_TRACK)
+  slaBreachedAt      DateTime?
+  publicToken        String?             @unique
+  verificationStatus String?
+  verifiedAt         DateTime?
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
+  latitude           Float?
+  longitude          Float?
+  attachments        Attachment[]
+  citizen            User                @relation("CitizenComplaints", fields: [citizenId], references: [id])
+  department         Department?         @relation(fields: [departmentId], references: [id])
+  officer            User?               @relation("OfficerComplaints", fields: [officerId], references: [id])
+  routingHistory     ComplaintRouting[]
+  timeline           ComplaintTimeline[]
+  escalations        Escalation[]
+  feedback           Feedback?
+  tickets            Ticket[]
+  evidence           ResolutionEvidence[]
+  intelligence       ComplaintIntelligence?
 
   @@index([trackingNumber])
   @@index([status])
   @@index([citizenId])
   @@index([departmentId])
+  @@index([slaStatus])
+  @@index([publicToken])
+}
+
+model ComplaintIntelligence {
+  id                        String   @id @default(uuid())
+  complaintId               String   @unique
+  executiveSummary          String
+  rootCause                 String
+  suggestedNextAction       String
+  suggestedResolutionPath   String
+  requiredEvidenceChecklist Json
+  estimatedComplexity       String
+  createdAt                 DateTime @default(now())
+  updatedAt                 DateTime @updatedAt
+  complaint                 Complaint @relation(fields: [complaintId], references: [id])
+}
+
+model CopilotKnowledgeBase {
+  id             String        @id @default(uuid())
+  departmentId   String?
+  title          String
+  content        String
+  type           KnowledgeType
+  tags           Json?         @default("[]")
+  sourceDocument String?
+  sourceUrl      String?
+  isPublished    Boolean       @default(false)
+  version        Int           @default(1)
+  isArchived     Boolean       @default(false)
+  isGlobal       Boolean       @default(false)
+  createdById    String?
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+
+  department     Department?   @relation(fields: [departmentId], references: [id])
+  createdBy      User?         @relation("UserKnowledgeArticles", fields: [createdById], references: [id])
+
+  @@index([departmentId])
+  @@index([type])
+  @@index([isPublished])
+  @@index([isArchived])
+}
+
+model CopilotAnalytics {
+  id               String   @id @default(uuid())
+  officerId        String
+  complaintId      String?
+  action           String
+  timeSavedMinutes Int      @default(0)
+  metadata         Json?
+  createdAt        DateTime @default(now())
+}
+
+model ResolutionEvidence {
+  id          String   @id @default(uuid())
+  complaintId String
+  url         String
+  fileName    String
+  fileType    String
+  caption     String?
+  uploadedById String
+  createdAt   DateTime @default(now())
+
+  complaint   Complaint @relation(fields: [complaintId], references: [id])
+  uploadedBy  User      @relation(fields: [uploadedById], references: [id])
+
+  @@index([complaintId])
 }
 
 model ComplaintTimeline {
@@ -304,6 +402,7 @@ model RoutingFeedback {
 enum Role {
   CITIZEN
   ADMIN
+  DEPARTMENT_HEAD
   OFFICER
   SUPER_ADMIN
   SUPPORT
@@ -343,4 +442,19 @@ enum UrgencyLevel {
   MEDIUM
   HIGH
   CRITICAL
+}
+
+enum SlaStatus {
+  ON_TRACK
+  WARNING
+  BREACHED
+}
+
+enum KnowledgeType {
+  SOP
+  POLICY
+  CIRCULAR
+  GUIDELINE
+  TEMPLATE
+  FAQ
 }

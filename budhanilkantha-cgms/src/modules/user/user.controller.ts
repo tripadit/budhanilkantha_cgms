@@ -7,11 +7,13 @@ import {
   Patch,
   Delete,
   UseGuards,
+  Query,
 } from '@nestjs/common';
 import { UserService } from './user.service';
 import { CreateUserDto, UpdateUserDto } from './dto/user.dto';
 import { ApiTags, ApiOperation, ApiBearerAuth } from '@nestjs/swagger';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
+import { Role } from '@prisma/client';
 
 @ApiTags('Users')
 @ApiBearerAuth()
@@ -28,8 +30,16 @@ export class UserController {
   @UseGuards(JwtAuthGuard)
   @Get()
   @ApiOperation({ summary: 'Get all users' })
-  async findAll() {
-    return this.userService.findAll();
+  async findAll(
+    @Query('role') role?: Role,
+    @Query('departmentId') departmentId?: string,
+    @Query('isActive') isActive?: string,
+  ) {
+    return this.userService.findAll({
+      role,
+      departmentId,
+      isActive: isActive === 'true' ? true : isActive === 'false' ? false : undefined,
+    });
   }
 
   @UseGuards(JwtAuthGuard)
@@ -50,6 +60,20 @@ export class UserController {
   @ApiOperation({ summary: 'Update user' })
   async update(@Param('id') id: string, @Body() updateUserDto: UpdateUserDto) {
     return this.userService.update(id, updateUserDto);
+  }
+
+  @UseGuards(JwtAuthGuard)
+  @Patch(':id/toggle-activation')
+  @ApiOperation({ summary: 'Toggle user active status' })
+  async toggleActivation(@Param('id') id: string) {
+    return this.userService.toggleActivation(id);
+  }
+
+  @UseGuards(JwtAuthGuard)
+  @Patch(':id/reset-password')
+  @ApiOperation({ summary: 'Reset user password to default' })
+  async resetPassword(@Param('id') id: string) {
+    return this.userService.resetPassword(id);
   }
 
   @Delete(':id')

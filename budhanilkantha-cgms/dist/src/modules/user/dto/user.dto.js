@@ -20,6 +20,7 @@ class CreateUserDto {
     role;
     wardNumber;
     departmentId;
+    isActive;
 }
 exports.CreateUserDto = CreateUserDto;
 __decorate([
@@ -58,7 +59,13 @@ __decorate([
     (0, class_validator_1.IsOptional)(),
     __metadata("design:type", String)
 ], CreateUserDto.prototype, "departmentId", void 0);
-class UpdateUserDto extends CreateUserDto {
+__decorate([
+    (0, swagger_1.ApiProperty)({ example: true, default: true }),
+    (0, class_validator_1.IsBoolean)(),
+    (0, class_validator_1.IsOptional)(),
+    __metadata("design:type", Boolean)
+], CreateUserDto.prototype, "isActive", void 0);
+class UpdateUserDto extends (0, swagger_1.PartialType)(CreateUserDto) {
 }
 exports.UpdateUserDto = UpdateUserDto;
 //# sourceMappingURL=user.dto.js.map

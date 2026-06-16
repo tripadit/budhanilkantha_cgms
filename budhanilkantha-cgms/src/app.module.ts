@@ -11,6 +11,9 @@ import { ComplaintModule } from './modules/complaint/complaint.module';
 import { DepartmentModule } from './modules/department/department.module';
 import { NotificationModule } from './modules/notification/notification.module';
 import { AiRoutingModule } from './modules/ai-routing/ai-routing.module';
+import { SlaModule } from './modules/sla/sla.module';
+import { PerformanceModule } from './modules/performance/performance.module';
+import { AiCopilotModule } from './modules/ai-copilot/ai-copilot.module';
 import { join } from 'path';
 
 @Module({
@@ -41,6 +44,9 @@ import { join } from 'path';
     DepartmentModule,
     NotificationModule,
     AiRoutingModule,
+    SlaModule,
+    PerformanceModule,
+    AiCopilotModule,
   ],
   providers: [
     {

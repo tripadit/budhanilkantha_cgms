@@ -21,6 +21,26 @@ export class CreateDepartmentDto {
   @IsString()
   @IsOptional()
   headId?: string;
+
+  @ApiProperty({ example: '01-4370000' })
+  @IsString()
+  @IsOptional()
+  phone?: string;
+
+  @ApiProperty({ example: 'info@dept.gov.np' })
+  @IsString()
+  @IsOptional()
+  email?: string;
+
+  @ApiProperty({ example: '10:00 AM - 5:00 PM' })
+  @IsString()
+  @IsOptional()
+  officeHours?: string;
+
+  @ApiProperty({ example: '9851000000' })
+  @IsString()
+  @IsOptional()
+  emergencyContact?: string;
 }
 
 export class UpdateDepartmentDto {
@@ -46,4 +66,24 @@ export class UpdateDepartmentDto {
   @IsString()
   @IsOptional()
   headId?: string;
+
+  @ApiProperty({ example: '01-4370000', required: false })
+  @IsString()
+  @IsOptional()
+  phone?: string;
+
+  @ApiProperty({ example: 'info@dept.gov.np', required: false })
+  @IsString()
+  @IsOptional()
+  email?: string;
+
+  @ApiProperty({ example: '10:00 AM - 5:00 PM', required: false })
+  @IsString()
+  @IsOptional()
+  officeHours?: string;
+
+  @ApiProperty({ example: '9851000000', required: false })
+  @IsString()
+  @IsOptional()
+  emergencyContact?: string;
 }

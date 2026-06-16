@@ -15,3 +15,14 @@ export declare class UpdateComplaintStatusDto {
     officerId?: string;
     departmentId?: string;
 }
+export declare class AddEvidenceDto {
+    caption: string;
+}
+export declare class VerifyResolutionDto {
+    status: 'ACCEPTED' | 'REJECTED';
+    comment?: string;
+}
+export declare class SubmitFeedbackDto {
+    rating: number;
+    comment?: string;
+}

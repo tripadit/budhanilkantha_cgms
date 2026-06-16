@@ -5,8 +5,9 @@ import {
   IsOptional,
   IsEnum,
   IsInt,
+  IsBoolean,
 } from 'class-validator';
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, PartialType } from '@nestjs/swagger';
 import { Role } from '@prisma/client';
 
 export class CreateUserDto {
@@ -39,6 +40,11 @@ export class CreateUserDto {
   @IsString()
   @IsOptional()
   departmentId?: string;
+
+  @ApiProperty({ example: true, default: true })
+  @IsBoolean()
+  @IsOptional()
+  isActive?: boolean;
 }
 
-export class UpdateUserDto extends CreateUserDto {}
+export class UpdateUserDto extends PartialType(CreateUserDto) {}

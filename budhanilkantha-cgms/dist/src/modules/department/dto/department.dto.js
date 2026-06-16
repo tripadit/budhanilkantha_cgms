@@ -17,6 +17,10 @@ class CreateDepartmentDto {
     code;
     description;
     headId;
+    phone;
+    email;
+    officeHours;
+    emergencyContact;
 }
 exports.CreateDepartmentDto = CreateDepartmentDto;
 __decorate([
@@ -43,11 +47,39 @@ __decorate([
     (0, class_validator_1.IsOptional)(),
     __metadata("design:type", String)
 ], CreateDepartmentDto.prototype, "headId", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({ example: '01-4370000' }),
+    (0, class_validator_1.IsString)(),
+    (0, class_validator_1.IsOptional)(),
+    __metadata("design:type", String)
+], CreateDepartmentDto.prototype, "phone", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({ example: 'info@dept.gov.np' }),
+    (0, class_validator_1.IsString)(),
+    (0, class_validator_1.IsOptional)(),
+    __metadata("design:type", String)
+], CreateDepartmentDto.prototype, "email", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({ example: '10:00 AM - 5:00 PM' }),
+    (0, class_validator_1.IsString)(),
+    (0, class_validator_1.IsOptional)(),
+    __metadata("design:type", String)
+], CreateDepartmentDto.prototype, "officeHours", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({ example: '9851000000' }),
+    (0, class_validator_1.IsString)(),
+    (0, class_validator_1.IsOptional)(),
+    __metadata("design:type", String)
+], CreateDepartmentDto.prototype, "emergencyContact", void 0);
 class UpdateDepartmentDto {
     name;
     code;
     description;
     headId;
+    phone;
+    email;
+    officeHours;
+    emergencyContact;
 }
 exports.UpdateDepartmentDto = UpdateDepartmentDto;
 __decorate([
@@ -77,4 +109,28 @@ __decorate([
     (0, class_validator_1.IsOptional)(),
     __metadata("design:type", String)
 ], UpdateDepartmentDto.prototype, "headId", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({ example: '01-4370000', required: false }),
+    (0, class_validator_1.IsString)(),
+    (0, class_validator_1.IsOptional)(),
+    __metadata("design:type", String)
+], UpdateDepartmentDto.prototype, "phone", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({ example: 'info@dept.gov.np', required: false }),
+    (0, class_validator_1.IsString)(),
+    (0, class_validator_1.IsOptional)(),
+    __metadata("design:type", String)
+], UpdateDepartmentDto.prototype, "email", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({ example: '10:00 AM - 5:00 PM', required: false }),
+    (0, class_validator_1.IsString)(),
+    (0, class_validator_1.IsOptional)(),
+    __metadata("design:type", String)
+], UpdateDepartmentDto.prototype, "officeHours", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({ example: '9851000000', required: false }),
+    (0, class_validator_1.IsString)(),
+    (0, class_validator_1.IsOptional)(),
+    __metadata("design:type", String)
+], UpdateDepartmentDto.prototype, "emergencyContact", void 0);
 //# sourceMappingURL=department.dto.js.map
