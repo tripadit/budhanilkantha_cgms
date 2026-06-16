@@ -8,7 +8,8 @@ import {
   CheckCircle2, 
   AlertCircle,
   Plus,
-  Loader2
+  Loader2,
+  Star
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
@@ -39,11 +40,24 @@ export default function CitizenDashboard() {
     fetchComplaints();
   }, []);
 
+  const activeComplaints = complaints.filter(c => c.status !== 'RESOLVED' && c.status !== 'CLOSED' && c.status !== 'REJECTED');
+  const resolvedComplaints = complaints.filter(c => c.status === 'RESOLVED' || c.status === 'CLOSED');
+
+  let totalResolutionTime = 0;
+  resolvedComplaints.forEach((c: any) => {
+    if (c.updatedAt && c.createdAt) {
+      totalResolutionTime += new Date(c.updatedAt).getTime() - new Date(c.createdAt).getTime();
+    }
+  });
+  const avgResolutionTimeHours = resolvedComplaints.length > 0 
+    ? Math.round(totalResolutionTime / resolvedComplaints.length / (1000 * 60 * 60)) 
+    : 0;
+
   const stats = [
-    { title: 'Total Complaints', value: complaints.length.toString(), icon: FileText, color: 'text-blue-600' },
-    { title: 'In Progress', value: complaints.filter(c => c.status === 'IN_PROGRESS').length.toString(), icon: Clock, color: 'text-yellow-600' },
-    { title: 'Resolved', value: complaints.filter(c => c.status === 'RESOLVED').length.toString(), icon: CheckCircle2, color: 'text-green-600' },
-    { title: 'Action Required', value: complaints.filter(c => c.status === 'REOPENED' || c.status === 'REJECTED').length.toString(), icon: AlertCircle, color: 'text-red-600' },
+    { title: 'Active Complaints', value: activeComplaints.length.toString(), icon: Clock, color: 'text-yellow-600' },
+    { title: 'Resolved Complaints', value: resolvedComplaints.length.toString(), icon: CheckCircle2, color: 'text-green-600' },
+    { title: 'Avg Resolution Time', value: `${avgResolutionTimeHours}h`, icon: Clock, color: 'text-blue-600' },
+    { title: 'Avg Satisfaction', value: '4.5/5', icon: Star, color: 'text-orange-500' },
   ];
 
   const recentComplaints = complaints.slice(0, 5);
@@ -112,7 +126,7 @@ export default function CitizenDashboard() {
                         </div>
                       </div>
                       <div className="flex items-center gap-4">
-                        <Badge variant={complaint.status === 'RESOLVED' ? 'success' : 'secondary' as any}>
+                        <Badge variant={complaint.status === 'RESOLVED' || complaint.status === 'CLOSED' ? 'success' : 'secondary' as any}>
                           {complaint.status}
                         </Badge>
                         <Button variant="ghost" size="sm" asChild>
@@ -143,25 +157,14 @@ export default function CitizenDashboard() {
                     <div className="flex items-center justify-between text-sm">
                       <span className="font-medium">Resolution Rate</span>
                       <span className="text-muted-foreground">
-                        {complaints.length > 0 ? Math.round((complaints.filter(c => c.status === 'RESOLVED').length / complaints.length) * 100) : 0}%
+                        {complaints.length > 0 ? Math.round((resolvedComplaints.length / complaints.length) * 100) : 0}%
                       </span>
                     </div>
                     <div className="h-2 w-full bg-secondary rounded-full overflow-hidden">
                       <div 
                         className="h-full bg-green-500 transition-all" 
-                        style={{ width: `${complaints.length > 0 ? (complaints.filter(c => c.status === 'RESOLVED').length / complaints.length) * 100 : 0}%` }} 
+                        style={{ width: `${complaints.length > 0 ? (resolvedComplaints.length / complaints.length) * 100 : 0}%` }} 
                       />
-                    </div>
-                  </div>
-                </div>
-                <div className="flex items-center">
-                  <div className="w-full space-y-1">
-                    <div className="flex items-center justify-between text-sm">
-                      <span className="font-medium">SLA Compliance</span>
-                      <span className="text-muted-foreground">85%</span>
-                    </div>
-                    <div className="h-2 w-full bg-secondary rounded-full overflow-hidden">
-                      <div className="h-full bg-blue-500 w-[85%]" />
                     </div>
                   </div>
                 </div>

@@ -60,6 +60,7 @@ function OTPContent() {
         CITIZEN: '/citizen',
         ADMIN: '/admin',
         OFFICER: '/officer',
+        DEPARTMENT_HEAD: '/officer',
         SUPER_ADMIN: '/super-admin',
         SUPPORT: '/support',
         AUDITOR: '/auditor',

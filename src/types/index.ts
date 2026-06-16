@@ -1,4 +1,4 @@
-export type Role = 'CITIZEN' | 'ADMIN' | 'OFFICER' | 'SUPER_ADMIN' | 'SUPPORT' | 'AUDITOR';
+export type Role = 'CITIZEN' | 'ADMIN' | 'OFFICER' | 'DEPARTMENT_HEAD' | 'SUPER_ADMIN' | 'SUPPORT' | 'AUDITOR';
 
 export type ComplaintStatus = 
   | 'DRAFT'

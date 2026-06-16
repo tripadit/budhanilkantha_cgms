@@ -54,8 +54,16 @@ const ROLE_NAV_ITEMS: Record<Role, any[]> = {
   ],
   OFFICER: [
     { title: 'Dashboard', icon: LayoutDashboard, href: '/officer' },
+    { title: 'AI Copilot', icon: BrainCircuit, href: '/officer/copilot' },
     { title: 'Assigned Tickets', icon: FileText, href: '/officer/tickets' },
     { title: 'Performance', icon: BarChart3, href: '/officer/performance' },
+  ],
+  DEPARTMENT_HEAD: [
+    { title: 'Dashboard', icon: LayoutDashboard, href: '/officer' },
+    { title: 'AI Copilot', icon: BrainCircuit, href: '/officer/copilot' },
+    { title: 'Dept Complaints', icon: FileText, href: '/officer/tickets' },
+    { title: 'Officer Stats', icon: Users, href: '/officer/performance' },
+    { title: 'SLA Dashboard', icon: BarChart3, href: '/admin/sla' },
   ],
   SUPER_ADMIN: [
     { title: 'Global Dashboard', icon: LayoutDashboard, href: '/super-admin' },

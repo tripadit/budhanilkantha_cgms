@@ -3,6 +3,7 @@
 import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuthStore } from '@/store/useAuthStore';
+import { Role } from '@/types';
 
 export default function Home() {
   const router = useRouter();
@@ -10,15 +11,16 @@ export default function Home() {
 
   useEffect(() => {
     if (isAuthenticated && user) {
-      const roleRoutes = {
+      const roleRoutes: Record<Role, string> = {
         CITIZEN: '/citizen',
         ADMIN: '/admin',
         OFFICER: '/officer',
+        DEPARTMENT_HEAD: '/officer',
         SUPER_ADMIN: '/super-admin',
         SUPPORT: '/support',
         AUDITOR: '/auditor',
       };
-      router.push(roleRoutes[user.role]);
+      router.push(roleRoutes[user.role as Role] || '/citizen');
     } else {
       router.push('/login');
     }
