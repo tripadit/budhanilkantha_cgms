@@ -43,8 +43,7 @@ export class AiCopilotController {
   @Post('chat')
   @Roles(Role.OFFICER, Role.DEPARTMENT_HEAD, Role.ADMIN)
   async chat(@Body() body: { complaintId: string; query: string }, @Req() req: any) {
-    const result = await this.aiCopilotService.copilotChat(body.complaintId, body.query);
-    await this.aiCopilotService.trackAnalytics(req.user.userId, body.complaintId, 'CHAT', 5);
+    const result = await this.aiCopilotService.copilotChat(body.complaintId, body.query, req.user);
     return result;
   }
 }

@@ -23,6 +23,8 @@ const ai_routing_module_1 = require("./modules/ai-routing/ai-routing.module");
 const sla_module_1 = require("./modules/sla/sla.module");
 const performance_module_1 = require("./modules/performance/performance.module");
 const ai_copilot_module_1 = require("./modules/ai-copilot/ai-copilot.module");
+const knowledge_base_module_1 = require("./modules/knowledge-base/knowledge-base.module");
+const executive_intelligence_module_1 = require("./modules/executive-intelligence/executive-intelligence.module");
 const path_1 = require("path");
 let AppModule = class AppModule {
 };
@@ -59,6 +61,8 @@ exports.AppModule = AppModule = __decorate([
             sla_module_1.SlaModule,
             performance_module_1.PerformanceModule,
             ai_copilot_module_1.AiCopilotModule,
+            knowledge_base_module_1.KnowledgeBaseModule,
+            executive_intelligence_module_1.ExecutiveIntelligenceModule,
         ],
         providers: [
             {

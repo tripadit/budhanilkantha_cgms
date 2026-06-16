@@ -290,6 +290,28 @@ model Report {
   createdAt     DateTime @default(now())
 }
 
+model ExecutiveAlert {
+  id        String        @id @default(uuid())
+  title     String
+  message   String
+  severity  AlertSeverity
+  type      String        // e.g., "HOTSPOT", "TREND", "SLA_CRITICAL"
+  metadata  Json?
+  isRead    Boolean       @default(false)
+  createdAt DateTime      @default(now())
+
+  @@index([severity])
+  @@index([type])
+  @@index([createdAt])
+}
+
+enum AlertSeverity {
+  LOW
+  MEDIUM
+  HIGH
+  CRITICAL
+}
+
 model ComplaintRouting {
   id                       String        @id @default(uuid())
   complaintId              String

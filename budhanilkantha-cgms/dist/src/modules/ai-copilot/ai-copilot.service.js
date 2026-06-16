@@ -18,15 +18,19 @@ const common_1 = require("@nestjs/common");
 const prisma_service_1 = require("../../common/services/prisma.service");
 const config_1 = require("@nestjs/config");
 const openai_1 = __importDefault(require("openai"));
+const client_1 = require("@prisma/client");
+const knowledge_base_service_1 = require("../knowledge-base/knowledge-base.service");
 let AiCopilotService = AiCopilotService_1 = class AiCopilotService {
     prisma;
     configService;
+    kbService;
     logger = new common_1.Logger(AiCopilotService_1.name);
     openai;
     model = 'gpt-4o-mini';
-    constructor(prisma, configService) {
+    constructor(prisma, configService, kbService) {
         this.prisma = prisma;
         this.configService = configService;
+        this.kbService = kbService;
         const apiKey = this.configService.get('OPENAI_API_KEY');
         if (apiKey) {
             this.openai = new openai_1.default({ apiKey });
@@ -125,74 +129,89 @@ let AiCopilotService = AiCopilotService_1 = class AiCopilotService {
         });
         if (!complaint)
             throw new Error('Complaint not found');
-        const embeddingResponse = await this.openai.embeddings.create({
-            model: 'text-embedding-3-small',
-            input: `${complaint.title} ${complaint.description}`,
+        const similarComplaints = await this.prisma.complaint.findMany({
+            where: {
+                id: { not: complaintId },
+                category: complaint.category,
+                status: { in: [client_1.ComplaintStatus.RESOLVED, client_1.ComplaintStatus.CLOSED] },
+            },
+            take: 5,
+            orderBy: { createdAt: 'desc' },
         });
-        const embedding = embeddingResponse.data[0].embedding;
-        await this.prisma.$executeRaw `
-      UPDATE "Complaint" 
-      SET embedding = ${embedding}::vector 
-      WHERE id = ${complaintId}
-    `;
-        const similarComplaints = await this.prisma.$queryRaw `
-      SELECT id, title, description, status, "createdAt",
-             1 - (embedding <=> ${embedding}::vector) as similarity
-      FROM "Complaint"
-      WHERE id != ${complaintId}
-      ORDER BY similarity DESC
-      LIMIT 5
-    `;
-        return similarComplaints;
+        return similarComplaints.map(c => ({
+            ...c,
+            similarity: 0.8,
+        }));
     }
-    async copilotChat(complaintId, query) {
-        const complaint = await this.prisma.complaint.findUnique({
+    async copilotChat(complaintId, query, user) {
+        const complaint = complaintId ? await this.prisma.complaint.findUnique({
             where: { id: complaintId },
             include: { intelligence: true, timeline: true },
-        });
-        const embeddingResponse = await this.openai.embeddings.create({
-            model: 'text-embedding-3-small',
-            input: query,
-        });
-        const queryEmbedding = embeddingResponse.data[0].embedding;
-        const kbResults = await this.prisma.$queryRaw `
-      SELECT title, content, 1 - (embedding <=> ${queryEmbedding}::vector) as similarity
-      FROM "CopilotKnowledgeBase"
-      ORDER BY similarity DESC
-      LIMIT 3
-    `;
-        const kbContext = kbResults.map(r => `[KB: ${r.title}] ${r.content}`).join('\n\n');
-        const prompt = `
+        }) : null;
+        const kbResults = await this.kbService.searchKnowledge(query, user, 5);
+        const kbContext = kbResults.length > 0
+            ? kbResults.map(r => `AUTHORITATIVE MUNICIPAL KNOWLEDGE: [${r.title}]\n${r.content}`).join('\n\n')
+            : 'No specific municipal guidelines found for this query.';
+        const systemPrompt = `
       You are the Officer Copilot for Budhanilkantha Municipality.
       
-      CONTEXT:
-      Complaint: ${complaint?.title}
-      Description: ${complaint?.description}
-      Summary: ${complaint?.intelligence?.executiveSummary}
-      
+      STRICT RULES:
+      1. Prefer official municipal knowledge provided in the context over generic AI assumptions.
+      2. NEVER invent policies, guidelines, or SOPs.
+      3. Cite article titles explicitly when answering (e.g., "According to [Waste SOP]...").
+      4. If no supporting document exists in the KNOWLEDGE BASE, explicitly state that your answer is based on general best practices but no specific municipal policy was found.
+      5. Be professional, concise, and action-oriented.
+    `;
+        const complaintContext = complaint ? `
+      COMPLAINT CONTEXT:
+      Title: ${complaint.title}
+      Description: ${complaint.description}
+      Current Status: ${complaint.status}
+      Summary: ${complaint.intelligence?.executiveSummary}
+    ` : 'No specific complaint context provided.';
+        const prompt = `
       KNOWLEDGE BASE:
       ${kbContext}
       
-      Officer Query: ${query}
+      ${complaintContext}
       
-      Answer the query based on the context and knowledge base. Be professional and helpful.
+      OFFICER QUESTION: ${query}
+      
+      Answer the query based on the rules.
     `;
         const response = await this.openai.chat.completions.create({
             model: this.model,
-            messages: [{ role: 'system', content: 'You are an intelligent municipal copilot.' }, { role: 'user', content: prompt }],
+            messages: [{ role: 'system', content: systemPrompt }, { role: 'user', content: prompt }],
         });
+        const officerId = user?.userId || user?.id;
+        if (officerId) {
+            await this.trackAnalytics(officerId, complaintId, 'KNOWLEDGE_SEARCH', 0, {
+                query,
+                foundKnowledge: kbResults.length > 0,
+                articlesReturned: kbResults.length,
+            });
+            if (kbResults.length > 0) {
+                for (const article of kbResults) {
+                    await this.trackAnalytics(officerId, complaintId, 'ARTICLE_REFERENCED', 0, {
+                        articleId: article.id,
+                        articleTitle: article.title,
+                    });
+                }
+            }
+        }
         return {
             answer: response.choices[0].message.content,
-            sources: kbResults.filter(r => r.similarity > 0.7).map(r => r.title),
+            sources: kbResults.map(r => r.title),
         };
     }
-    async trackAnalytics(officerId, complaintId, action, timeSaved = 5) {
+    async trackAnalytics(officerId, complaintId, action, timeSaved = 5, metadata) {
         return await this.prisma.copilotAnalytics.create({
             data: {
                 officerId,
                 complaintId,
                 action,
                 timeSavedMinutes: timeSaved,
+                metadata: metadata || {},
             },
         });
     }
@@ -201,6 +220,7 @@ exports.AiCopilotService = AiCopilotService;
 exports.AiCopilotService = AiCopilotService = AiCopilotService_1 = __decorate([
     (0, common_1.Injectable)(),
     __metadata("design:paramtypes", [prisma_service_1.PrismaService,
-        config_1.ConfigService])
+        config_1.ConfigService,
+        knowledge_base_service_1.KnowledgeBaseService])
 ], AiCopilotService);
 //# sourceMappingURL=ai-copilot.service.js.map

@@ -11,11 +11,13 @@ const common_1 = require("@nestjs/common");
 const ai_copilot_service_1 = require("./ai-copilot.service");
 const ai_copilot_controller_1 = require("./ai-copilot.controller");
 const prisma_service_1 = require("../../common/services/prisma.service");
+const knowledge_base_module_1 = require("../knowledge-base/knowledge-base.module");
 let AiCopilotModule = class AiCopilotModule {
 };
 exports.AiCopilotModule = AiCopilotModule;
 exports.AiCopilotModule = AiCopilotModule = __decorate([
     (0, common_1.Module)({
+        imports: [knowledge_base_module_1.KnowledgeBaseModule],
         controllers: [ai_copilot_controller_1.AiCopilotController],
         providers: [ai_copilot_service_1.AiCopilotService, prisma_service_1.PrismaService],
         exports: [ai_copilot_service_1.AiCopilotService],

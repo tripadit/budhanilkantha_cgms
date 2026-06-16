@@ -43,8 +43,7 @@ let AiCopilotController = class AiCopilotController {
         return result;
     }
     async chat(body, req) {
-        const result = await this.aiCopilotService.copilotChat(body.complaintId, body.query);
-        await this.aiCopilotService.trackAnalytics(req.user.userId, body.complaintId, 'CHAT', 5);
+        const result = await this.aiCopilotService.copilotChat(body.complaintId, body.query, req.user);
         return result;
     }
 };

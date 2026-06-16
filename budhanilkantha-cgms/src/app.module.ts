@@ -14,6 +14,8 @@ import { AiRoutingModule } from './modules/ai-routing/ai-routing.module';
 import { SlaModule } from './modules/sla/sla.module';
 import { PerformanceModule } from './modules/performance/performance.module';
 import { AiCopilotModule } from './modules/ai-copilot/ai-copilot.module';
+import { KnowledgeBaseModule } from './modules/knowledge-base/knowledge-base.module';
+import { ExecutiveIntelligenceModule } from './modules/executive-intelligence/executive-intelligence.module';
 import { join } from 'path';
 
 @Module({
@@ -47,6 +49,8 @@ import { join } from 'path';
     SlaModule,
     PerformanceModule,
     AiCopilotModule,
+    KnowledgeBaseModule,
+    ExecutiveIntelligenceModule,
   ],
   providers: [
     {
